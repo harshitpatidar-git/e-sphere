@@ -1,0 +1,6 @@
+{
+  "name": "E-Sphere",
+  "description": "Centralized Computer Science learning hub with curated lectures, downloadable short notes, exam flashcards, interactive CS sandboxes, and UGC NET & GATE CS exam hubs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
