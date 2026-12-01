@@ -30,6 +30,7 @@ import { buildSafeWatchUrl } from '../utils/youtube';
 import { TopicWorkspace } from './TopicWorkspace';
 import { ProgressAnalyticsCard } from './ProgressAnalyticsCard';
 import { DailyStudyGoalCard } from './DailyStudyGoalCard';
+import { PomodoroFocusCard } from './PomodoroFocusCard';
 import type { ExamLaunchTarget } from './ExamHubsView';
 
 const DEGREE_TRACKS: DegreeTrack[] = ['B.Tech CSE', 'BCA', 'MCA'];
@@ -573,12 +574,22 @@ export function CurriculumView({
                 </button>
               </section>
 
-              {/* Daily Study Goal Progress Ring (Recharts) */}
-              <DailyStudyGoalCard
-                dailyGoal={dailyGoal}
-                darkMode={darkMode}
-                onUpdateGoal={onUpdateDailyGoal}
-              />
+              {/* Study Focus & Daily Goal Bento Row */}
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-stretch">
+                <DailyStudyGoalCard
+                  dailyGoal={dailyGoal}
+                  darkMode={darkMode}
+                  onUpdateGoal={onUpdateDailyGoal}
+                />
+
+                <PomodoroFocusCard
+                  subjects={subjects}
+                  topics={topics}
+                  defaultTopicId={nextStudyTopic?.id ?? null}
+                  onLogFocusMinutes={(minutes) => onUpdateDailyGoal({ addMinutes: minutes })}
+                  onOpenTopic={(topicId) => handlePickTopic(topicId)}
+                />
+              </div>
 
               {/* Interactive Recharts Progress Visualization */}
               <ProgressAnalyticsCard

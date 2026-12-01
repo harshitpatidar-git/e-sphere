@@ -58,13 +58,37 @@ export function parseAndValidateYouTubeUrl(rawUrl: string): ParsedYouTubeVideo |
   return {
     videoId,
     watchUrl: `https://www.youtube.com/watch?v=${videoId}`,
-    embedUrl: `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`,
+    embedUrl: `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`,
   };
 }
 
-export function buildSafeEmbedUrl(videoId: string): string | null {
+export interface EmbedUrlOptions {
+  privacyEnhanced?: boolean;
+  origin?: string;
+}
+
+export function buildSafeEmbedUrl(
+  videoId: string,
+  options: EmbedUrlOptions = {}
+): string | null {
   if (!VIDEO_ID_REGEX.test(videoId)) return null;
-  return `https://www.youtube-nocookie.com/embed/${videoId}?rel=0`;
+  const host = options.privacyEnhanced
+    ? 'https://www.youtube-nocookie.com'
+    : 'https://www.youtube.com';
+  const params = new URLSearchParams({
+    rel: '0',
+    modestbranding: '1',
+    enablejsapi: '1',
+  });
+  const resolvedOrigin =
+    options.origin ??
+    (typeof window !== 'undefined' && window.location?.origin
+      ? window.location.origin
+      : undefined);
+  if (resolvedOrigin && /^https?:\/\//i.test(resolvedOrigin)) {
+    params.set('origin', resolvedOrigin);
+  }
+  return `${host}/embed/${videoId}?${params.toString()}`;
 }
 
 export function buildSafeWatchUrl(videoId: string): string | null {

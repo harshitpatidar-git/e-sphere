@@ -93,6 +93,7 @@ export function ExamHubsView({
   const [selectedUnitId, setSelectedUnitId] = useState<string>(initialSelection.unitId);
   const [unitTab, setUnitTab] = useState<UnitStudyTab>('short');
   const [showEmbed, setShowEmbed] = useState<boolean>(true);
+  const [usePrivacyEmbed, setUsePrivacyEmbed] = useState<boolean>(false);
   const [mobileUnitPickerOpen, setMobileUnitPickerOpen] = useState<boolean>(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [bannerError, setBannerError] = useState<boolean>(false);
@@ -141,7 +142,9 @@ export function ExamHubsView({
   ).length;
   const paperPct = Math.round((completedInPaper / Math.max(activePaper.units.length, 1)) * 100);
 
-  const safeEmbed = buildSafeEmbedUrl(activeUnit.video.videoId);
+  const safeEmbed = buildSafeEmbedUrl(activeUnit.video.videoId, {
+    privacyEnhanced: usePrivacyEmbed,
+  });
   const safeWatch = buildSafeWatchUrl(activeUnit.video.videoId) ?? activeUnit.video.youtubeUrl;
   const isCompleted = progress.completedUnits.includes(activeUnit.id);
   const isBookmarked = progress.bookmarkedUnits.includes(activeUnit.id);
@@ -594,16 +597,38 @@ export function ExamHubsView({
                     </p>
 
                     {showEmbed && safeEmbed && (
-                      <div className="aspect-video w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
-                        <iframe
-                          key={activeUnit.video.videoId}
-                          src={safeEmbed}
-                          title={activeUnit.video.title}
-                          className="w-full h-full"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          referrerPolicy="strict-origin-when-cross-origin"
-                        />
+                      <div className="space-y-2">
+                        <div className="aspect-video w-full rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-950">
+                          <iframe
+                            key={`${activeUnit.video.videoId}-${usePrivacyEmbed ? 'nc' : 'std'}`}
+                            src={safeEmbed}
+                            title={activeUnit.video.title}
+                            className="w-full h-full"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                            referrerPolicy="strict-origin-when-cross-origin"
+                          />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <button
+                            type="button"
+                            onClick={() => setUsePrivacyEmbed((prev) => !prev)}
+                            className="font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                          >
+                            {usePrivacyEmbed
+                              ? 'Use Standard YouTube Player'
+                              : 'Try Privacy-Enhanced Player'}
+                          </button>
+                          <a
+                            href={safeWatch}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-blue-700 hover:text-blue-800 dark:text-blue-400"
+                          >
+                            <span>Open directly on YouTube</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
                       </div>
                     )}
                   </div>

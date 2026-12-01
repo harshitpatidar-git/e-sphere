@@ -46,10 +46,13 @@ export function TopicWorkspace({
 }: TopicWorkspaceProps) {
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('video');
   const [showInlinePlayer, setShowInlinePlayer] = useState<boolean>(true);
+  const [usePrivacyEmbed, setUsePrivacyEmbed] = useState<boolean>(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [revealedCards, setRevealedCards] = useState<Record<string, boolean>>({});
 
-  const safeEmbedUrl = buildSafeEmbedUrl(topic.video.videoId);
+  const safeEmbedUrl = buildSafeEmbedUrl(topic.video.videoId, {
+    privacyEnhanced: usePrivacyEmbed,
+  });
   const safeWatchUrl = buildSafeWatchUrl(topic.video.videoId) ?? topic.video.youtubeUrl;
 
   const handleCopySnippet = async (code: string, idx: number) => {
@@ -245,11 +248,11 @@ export function TopicWorkspace({
             {showInlinePlayer && safeEmbedUrl ? (
               <div className="aspect-video w-full rounded-lg overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-800">
                 <iframe
-                  key={topic.video.videoId}
+                  key={`${topic.video.videoId}-${usePrivacyEmbed ? 'nc' : 'std'}`}
                   src={safeEmbedUrl}
                   title={topic.video.title}
                   className="w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
@@ -288,14 +291,24 @@ export function TopicWorkspace({
             )}
 
             {showInlinePlayer && (
-              <div className="flex items-center justify-between pt-1">
-                <button
-                  type="button"
-                  onClick={() => setShowInlinePlayer(false)}
-                  className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
-                >
-                  Hide Inline Player
-                </button>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowInlinePlayer(false)}
+                    className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                  >
+                    Hide Inline Player
+                  </button>
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+                  <button
+                    type="button"
+                    onClick={() => setUsePrivacyEmbed((prev) => !prev)}
+                    className="text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200"
+                  >
+                    {usePrivacyEmbed ? 'Use Standard YouTube Player' : 'Try Privacy-Enhanced Player'}
+                  </button>
+                </div>
                 <a
                   href={safeWatchUrl}
                   target="_blank"

@@ -118,6 +118,10 @@ async function startServer(): Promise<void> {
   const PORT = Number(process.env.PORT) || 3000;
 
   app.disable('x-powered-by');
+  app.use((_req, res, next) => {
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
   app.use(express.json({ limit: '512kb' }));
 
   // Ensure initial store and seeded PYQ files are ready on boot
