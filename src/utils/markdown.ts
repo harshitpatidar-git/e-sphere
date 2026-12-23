@@ -51,6 +51,14 @@ export function topicToMarkdown(topic: Topic, subject?: Subject): string {
     for (const section of topic.detailedNotes) {
       lines.push(`### ${section.heading}`);
       lines.push(section.content);
+      if (section.formulas && section.formulas.length > 0) {
+        lines.push('');
+        for (const f of section.formulas) {
+          lines.push(`- **${f.label}:** \`${f.formula}\``);
+          lines.push(`  - *Example:* ${f.example}${f.result ? ` → **${f.result}**` : ''}`);
+          if (f.note) lines.push(`  - *Tip:* ${f.note}`);
+        }
+      }
       if (section.keyPoints && section.keyPoints.length > 0) {
         lines.push('');
         for (const kp of section.keyPoints) {
@@ -140,6 +148,14 @@ export function examUnitToMarkdown(unit: ExamUnit, paperName: string): string {
     for (const section of unit.detailedNotes) {
       lines.push(`### ${section.heading}`);
       lines.push(section.content);
+      if (section.formulas && section.formulas.length > 0) {
+        lines.push('');
+        for (const f of section.formulas) {
+          lines.push(`- **${f.label}:** \`${f.formula}\``);
+          lines.push(`  - *Example:* ${f.example}${f.result ? ` → **${f.result}**` : ''}`);
+          if (f.note) lines.push(`  - *Tip:* ${f.note}`);
+        }
+      }
       if (section.keyPoints && section.keyPoints.length > 0) {
         lines.push('');
         for (const kp of section.keyPoints) {

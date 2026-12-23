@@ -6,6 +6,7 @@
     --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-math: 'Lora', Georgia, Cambria, 'Times New Roman', serif;
   }
 
   html {
@@ -25,6 +26,75 @@
   code, pre, .font-mono {
     font-family: var(--font-mono);
   }
+}
+
+.font-math {
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums;
+}
+
+.formula-grid-surface {
+  background-image: radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.09) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.dark .formula-grid-surface {
+  background-image: radial-gradient(circle at 1px 1px, rgba(96, 165, 250, 0.1) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.formula-surface-blue {
+  background-image: radial-gradient(circle at 1px 1px, rgba(37, 99, 235, 0.12) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+.dark .formula-surface-blue {
+  background-image: radial-gradient(circle at 1px 1px, rgba(96, 165, 250, 0.14) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+
+.formula-surface-emerald {
+  background-image: radial-gradient(circle at 1px 1px, rgba(5, 150, 105, 0.12) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+.dark .formula-surface-emerald {
+  background-image: radial-gradient(circle at 1px 1px, rgba(52, 211, 153, 0.14) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+
+.formula-surface-teal {
+  background-image: radial-gradient(circle at 1px 1px, rgba(13, 148, 136, 0.12) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+.dark .formula-surface-teal {
+  background-image: radial-gradient(circle at 1px 1px, rgba(45, 212, 191, 0.14) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+
+.formula-surface-violet {
+  background-image: radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.12) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+.dark .formula-surface-violet {
+  background-image: radial-gradient(circle at 1px 1px, rgba(167, 139, 250, 0.14) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+
+.formula-surface-amber {
+  background-image: radial-gradient(circle at 1px 1px, rgba(217, 119, 6, 0.13) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+.dark .formula-surface-amber {
+  background-image: radial-gradient(circle at 1px 1px, rgba(251, 191, 36, 0.13) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+
+.formula-surface-rose {
+  background-image: radial-gradient(circle at 1px 1px, rgba(225, 29, 72, 0.11) 1px, transparent 0);
+  background-size: 15px 15px;
+}
+.dark .formula-surface-rose {
+  background-image: radial-gradient(circle at 1px 1px, rgba(251, 113, 133, 0.13) 1px, transparent 0);
+  background-size: 15px 15px;
 }
 
 .tabular-nums {
@@ -60,6 +130,18 @@
     box-shadow: none !important;
     padding: 0 !important;
     max-width: 100% !important;
+  }
+
+  .formula-grid-surface,
+  .formula-surface-blue,
+  .formula-surface-emerald,
+  .formula-surface-teal,
+  .formula-surface-violet,
+  .formula-surface-amber,
+  .formula-surface-rose {
+    background-image: none !important;
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
   }
 
   pre {

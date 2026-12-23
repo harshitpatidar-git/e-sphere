@@ -81,10 +81,24 @@ export interface ExamQuestion {
   explanation: string;
 }
 
+export type NoteAccent = 'blue' | 'emerald' | 'teal' | 'violet' | 'amber' | 'rose';
+
+export interface FormulaCard {
+  label: string;
+  formula: string;
+  example: string;
+  result?: string;
+  note?: string;
+  category?: string;
+  accent?: NoteAccent;
+}
+
 export interface DetailedNoteSection {
   heading: string;
   content: string;
+  formulas?: FormulaCard[];
   keyPoints?: string[];
+  accent?: NoteAccent;
 }
 
 export interface ExamUnit {
