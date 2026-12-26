@@ -1333,33 +1333,58 @@ export const DETAILED_EXAM_NOTES: Record<string, DetailedNoteSection[]> = {
   ],
   'net-p1-u6': [
     {
-      heading: 'Lesson 1.1: Arguments, Premises, Conclusions & Indicator Words',
+      heading: 'Lesson 1.1: Understanding the Structure of Arguments (Logic, Premises, Conclusions & Indicators)',
       content:
-        'Logical reasoning examines whether a conclusion follows logically from given statements. An argument consists of two main parts: Premises (supporting reasons) and a Conclusion (the claim established), linked together by Inference (the reasoning step). Indicator words act as helpful clues—never absolute rules—so always check sentence meaning.',
+        'Logic is the systematic study of correct reasoning—it determines whether a conclusion follows properly from given statements. An argument is a group of statements in which one or more statements (Premises) provide evidence or support for another statement (Conclusion), connected by Inference. Classic example: Statement 1: All humans are mortal. Statement 2: Ram is a human. Conclusion: Ram is mortal. Always follow the 6-step exam method: Basic concepts → Detailed explanation → Examples → Important exam facts → MCQ practice → Revision.',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Visual Structure of an Argument',
+          premises: ['All birds have wings.', 'A pigeon is a bird.'],
+          conclusion: 'A pigeon has wings.',
+        },
+      ],
       formulas: [
         {
           label: 'Basic Argument Structure',
-          formula: 'Premise(s)  ⟶  Inference  ⟶  Conclusion',
-          example: 'P1: All birds have feathers. P2: A parrot is a bird. → Therefore, a parrot has feathers.',
+          formula: 'Premise(s) [Supporting Evidence]  ⟶  Inference  ⟶  Conclusion [Derived Claim]',
+          example: 'P1: All birds have wings. P2: A pigeon is a bird. → Therefore, a pigeon has wings.',
           result: 'Valid deductive argument',
+          note: 'Also tested with: All birds have feathers. A parrot is a bird. → A parrot has feathers.',
+          category: 'LOGIC STRUCTURE',
+          accent: 'violet',
         },
         {
           label: 'Deductive Argument Form',
-          formula: 'True Premises + Valid Form  ⇒  Necessary Conclusion',
-          example: 'All mammals are warm-blooded. Whales are mammals. → Whales are warm-blooded.',
-          result: 'Conclusion is logically guaranteed',
+          formula: 'True Premises + Valid Form  ⇒  Logically Necessary Conclusion',
+          example: 'All mammals are warm-blooded. A whale is a mammal. → Therefore, a whale is warm-blooded.',
+          result: 'Conclusion established with certainty',
+          category: 'DEDUCTION',
+          accent: 'blue',
         },
         {
           label: 'Inductive Argument Form',
           formula: 'Observations / Examples  ⇒  Probable Conclusion',
-          example: 'The sun rose in the east every day observed → It will probably rise in the east tomorrow.',
+          example: 'The sun has risen in the east every day observed → It will probably rise in the east tomorrow.',
           result: 'Probable (not guaranteed)',
+          category: 'INDUCTION',
+          accent: 'amber',
+        },
+        {
+          label: 'Logic Check Example (Ravi)',
+          formula: 'Premise 1 + Premise 2  →  Conclusion (follows "Therefore")',
+          example: 'All teachers are educated. Ravi is a teacher. → Therefore, Ravi is educated.',
+          result: 'Conclusion: Ravi is educated',
+          category: 'WORKED CHECK',
+          accent: 'emerald',
         },
       ],
       keyPoints: [
+        'Premise Indicators: Because | Since | Given that | As | For | Assuming that.',
         'Conclusion Indicators: Therefore | Hence | Thus | Consequently | It follows that | So.',
-        'Premise Indicators: Because | Since | As | Given that | For | Assuming that.',
-        'Classic Example: P1: All humans are mortal. P2: Socrates is a human. → C: Socrates is mortal.',
+        'Exam Rule: Indicator words are helpful clues, NOT absolute rules—always verify which statement supports which.',
+        'Quick Glossary: Logic (study of correct reasoning) | Argument (premises supporting a conclusion) | Premise (supporting statement) | Conclusion (statement derived from premises) | Deduction (logically necessary conclusion) | Induction (probable conclusion).',
+        'Units VI–X Roadmap: Unit VI Logical Reasoning | Unit VII Data Interpretation | Unit VIII ICT | Unit IX People, Development & Environment | Unit X Higher Education System.',
       ],
     },
     {
@@ -1434,9 +1459,2996 @@ export const DETAILED_EXAM_NOTES: Record<string, DetailedNoteSection[]> = {
       ],
     },
     {
+      heading: 'Lesson 2.1: What is a Proposition & 4 Components of a Categorical Proposition',
+      content:
+        'A proposition is a declarative sentence that expresses something that can be either true or false. A categorical proposition expresses a relationship between two classes or categories—telling whether one class is included in, excluded from, or partially related to another. Every standard-form categorical proposition has four ordered components: Quantifier, Subject term (S), Copula, and Predicate term (P).',
+      accent: 'teal',
+      diagrams: [
+        {
+          kind: 'proposition-anatomy',
+          title: 'Four Components of a Standard Categorical Proposition',
+          quantifier: 'All',
+          subject: 'students',
+          copula: 'are',
+          predicate: 'intelligent',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Propositions vs. Non-Propositions',
+          headers: ['Sentence', 'Classification', 'Why?'],
+          rows: [
+            ['All students are intelligent.', 'Proposition', 'Declarative — can be evaluated as true or false'],
+            ['No birds are mammals.', 'Proposition', 'Asserts exclusion between two classes'],
+            ['Some teachers are researchers.', 'Proposition', 'Asserts partial inclusion'],
+            ['Some politicians are not honest.', 'Proposition', 'Asserts partial exclusion'],
+            ['Please sit down.', 'Not a Proposition', 'Command / imperative (neither true nor false)'],
+            ['What is your name?', 'Not a Proposition', 'Question / interrogative'],
+            ['How beautiful!', 'Not a Proposition', 'Exclamation (expresses emotion, not truth)'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Quantifier: indicates quantity (All, No, Some).',
+        'Subject term (S): the class being discussed.',
+        'Copula: connecting verb expressing quality (are / are not).',
+        'Predicate term (P): the class or property attributed to the subject.',
+      ],
+    },
+    {
+      heading: 'Lesson 2.2: Four Types of Categorical Propositions (A, E, I, O) with Venn Diagrams',
+      content:
+        'Categorical propositions are classified into four standard types—A, E, I, and O—based on Quantity (Universal or Particular) and Quality (Affirmative or Negative). In standard Venn diagrams, shading marks an EMPTY region (no members exist) and an × marker shows AT LEAST ONE member exists inside that region.',
+      accent: 'violet',
+      diagrams: [
+        {
+          kind: 'aeio-venn-grid',
+          title: 'Venn Diagrams — All 4 Standard Propositions (A, E, I, O)',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Important Comparison Table (A, E, I, O)',
+          headers: ['Type', 'Quantity', 'Quality', 'Standard Form', 'Classic Examples'],
+          rows: [
+            ['A', 'Universal', 'Affirmative', 'All S are P', 'All humans are mortal; All roses are flowers; All teachers are educated'],
+            ['E', 'Universal', 'Negative', 'No S are P', 'No cats are dogs; No squares are circles; No birds are mammals'],
+            ['I', 'Particular', 'Affirmative', 'Some S are P', 'Some students are intelligent; Some teachers are writers; Some birds are swimmers'],
+            ['O', 'Particular', 'Negative', 'Some S are not P', 'Some students are not intelligent; Some birds are not flyers; Some politicians are not honest'],
+          ],
+          highlightCol: 3,
+        },
+      ],
+      formulas: [
+        {
+          label: 'A — Universal Affirmative',
+          formula: 'All S are P   (S ∩ P̄ = ∅)',
+          example: 'All humans are mortal. All roses are flowers.',
+          result: 'Entire S class sits inside P',
+          category: 'TYPE A',
+          accent: 'blue',
+        },
+        {
+          label: 'E — Universal Negative',
+          formula: 'No S are P   (S ∩ P = ∅)',
+          example: 'No cats are dogs. No squares are circles.',
+          result: 'S and P share zero members',
+          category: 'TYPE E',
+          accent: 'rose',
+        },
+        {
+          label: 'I — Particular Affirmative',
+          formula: 'Some S are P   (S ∩ P ≠ ∅)',
+          example: 'Some students are intelligent. Some birds are swimmers.',
+          result: 'At least one S belongs to P',
+          category: 'TYPE I',
+          accent: 'emerald',
+        },
+        {
+          label: 'O — Particular Negative',
+          formula: 'Some S are not P   (S ∩ P̄ ≠ ∅)',
+          example: 'Some birds are not flyers. Some politicians are not honest.',
+          result: 'At least one S is outside P',
+          category: 'TYPE O',
+          accent: 'amber',
+        },
+      ],
+      keyPoints: [
+        'Memory Trick (Quantity): A and E = Universal (All / No) | I and O = Particular (Some).',
+        'Memory Trick (Quality): A and I = Affirmative (inclusion) | E and O = Negative (exclusion).',
+      ],
+    },
+    {
+      heading: 'Lesson 2.3: Distribution of Terms (ASEBINOP Rule) & Visual Breakdown',
+      content:
+        'Distribution means whether a proposition refers to ALL members of a class represented by a term. A term is distributed when the statement covers the entire class, and undistributed when it covers only part of it. Remember the golden rule: Universal propositions distribute the Subject; Negative propositions distribute the Predicate.',
+      accent: 'emerald',
+      tables: [
+        {
+          caption: 'Distribution of Terms Across A, E, I, O (ASEBINOP)',
+          headers: ['Proposition', 'Subject (S)', 'Predicate (P)', 'Worked Example'],
+          rows: [
+            ['A – All S are P', 'Distributed', 'Undistributed', 'All dogs are animals (all dogs covered, not all animals)'],
+            ['E – No S are P', 'Distributed', 'Distributed', 'No dogs are cats (excludes all dogs from all cats)'],
+            ['I – Some S are P', 'Undistributed', 'Undistributed', 'Some dogs are pets (only some dogs and some pets)'],
+            ['O – Some S are not P', 'Undistributed', 'Distributed', 'Some dogs are not pets (excluded from all pets)'],
+          ],
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'bar-chart',
+          title: 'How Many Terms Each Proposition Distributes',
+          subtitle: 'Out of 2 terms (Subject and Predicate) — mnemonic: A-S, E-B, I-N, O-P',
+          unit: 'term(s)',
+          bars: [
+            { label: 'A (All S are P) — Subject only', value: 1, color: 'blue' },
+            { label: 'E (No S are P) — Both S & P', value: 2, color: 'rose' },
+            { label: 'I (Some S are P) — Neither', value: 0, color: 'emerald' },
+            { label: 'O (Some S are not P) — Predicate only', value: 1, color: 'amber' },
+          ],
+        },
+      ],
+      keyPoints: [
+        'Memory Trick (ASEBINOP): A = Subject only | E = Both terms | I = Neither term | O = Predicate only.',
+        'Golden Rule: Universal (A, E) distributes Subject (S) | Negative (E, O) distributes Predicate (P).',
+      ],
+    },
+    {
+      heading: 'Lesson 2.4: Conversion of Categorical Propositions & Boolean Rule',
+      content:
+        'Conversion means interchanging the Subject (S) and Predicate (P) terms while maintaining a valid equivalent proposition. E and I convert simply and directly; A converts only by limitation (assuming existence); O has NO valid conversion.',
+      accent: 'amber',
+      tables: [
+        {
+          caption: 'Valid Conversions of Categorical Propositions',
+          headers: ['Type', 'Original Form', 'Valid Conversion', 'Rule & Example'],
+          rows: [
+            ['E', 'No S are P', 'No P are S', 'Simple conversion — No cats are dogs → No dogs are cats'],
+            ['I', 'Some S are P', 'Some P are S', 'Simple conversion — Some writers are teachers → Some teachers are writers'],
+            ['A', 'All S are P', 'Some P are S', 'By limitation ONLY (requires existence assumption)'],
+            ['O', 'Some S are not P', 'No valid conversion', 'Cannot safely interchange S and P'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Simple Conversion (E & I)',
+          formula: 'No S are P  ⇔  No P are S   |   Some S are P  ⇔  Some P are S',
+          example: 'No cats are dogs. → Valid converse: No dogs are cats.',
+          result: 'Logically equivalent',
+          category: 'CONVERSION',
+          accent: 'teal',
+        },
+        {
+          label: 'Conversion Trap (O Proposition)',
+          formula: 'Some S are not P  ⇏  Some P are not S',
+          example: 'Some animals are not dogs (True) ≠ Some dogs are not animals (False).',
+          result: 'Invalid — NO valid conversion for O',
+          note: 'In modern Boolean logic, conversion by limitation of A (All S are P → Some P are S) is also invalid without assuming S is non-empty.',
+          category: 'EXAM TRAP',
+          accent: 'rose',
+        },
+      ],
+      keyPoints: [
+        '5-Point Quick Revision: A = All S are P | E = No S are P | I = Some S are P | O = Some S are not P | Distribution = A(S), E(S & P), I(Neither), O(P).',
+      ],
+    },
+    {
+      heading: 'Lesson 2.5: Classical Square of Opposition (Visual Truth Diagram)',
+      content:
+        'The Classical Square of Opposition maps the logical truth-value relationships among A, E, I, and O propositions that share the same Subject and Predicate. Use the diagonal and side rules below to solve UGC NET true/false deduction questions in seconds.',
+      accent: 'violet',
+      diagrams: [
+        {
+          kind: 'square-of-opposition',
+          title: 'Classical Square of Opposition — Instant Reference Chart',
+        },
+      ],
+      keyPoints: [
+        'Contradictories (A↔O, E↔I): strictly opposite truth values (one True ⇒ other False).',
+        'Contraries (A↔E): cannot both be True, CAN both be False.',
+        'Subcontraries (I↔O): cannot both be False, CAN both be True.',
+        'Subalternation (A→I, E→O): Truth flows DOWN (Universal True ⇒ Particular True); Falsity flows UP (Particular False ⇒ Universal False).',
+      ],
+    },
+    {
+      heading: 'Lesson 3.1: What is a Syllogism & the Three Terms (Major, Minor, Middle)',
+      content:
+        'A categorical syllogism is a deductive argument consisting of exactly three propositions (Major premise, Minor premise, and Conclusion) and exactly three terms: Major term (P — predicate of the conclusion), Minor term (S — subject of the conclusion), and Middle term (M — appears in both premises, never in the conclusion). Always start by identifying the conclusion S–P!',
+      accent: 'blue',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Structure of a Categorical Syllogism',
+          premises: ['Major Premise: All humans are mortal.', 'Minor Premise: All Greeks are humans.'],
+          conclusion: 'All Greeks are mortal.',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Three Terms & Premises of a Syllogism (Example: All humans are mortal / All Indians are humans → All Indians are mortal)',
+          headers: ['Component', 'Symbol / Position', 'Example Value', 'Key Rule'],
+          rows: [
+            ['Major Term', 'P (Predicate of Conclusion)', 'Mortal', 'Found in Major Premise & Conclusion'],
+            ['Minor Term', 'S (Subject of Conclusion)', 'Indians', 'Found in Minor Premise & Conclusion'],
+            ['Middle Term', 'M (Links both Premises)', 'Humans', 'Appears in BOTH premises, NEVER in conclusion'],
+            ['Major Premise', 'P & M', 'All humans are mortal.', 'Contains the major term (P)'],
+            ['Minor Premise', 'S & M', 'All Indians are humans.', 'Contains the minor term (S)'],
+            ['Conclusion', 'Always S – P', 'All Indians are mortal.', 'Connects Minor (S) to Major (P)'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Easy Identification Trick (S – P – M)',
+          formula: 'Conclusion = S – P   |   Remaining Term = M (Middle)',
+          example: 'All humans are mortal. All Indians are humans. → Therefore, all Indians (S) are mortal (P).',
+          result: 'S = Indians  ·  P = Mortal  ·  M = Humans',
+          category: 'QUICK TRICK',
+          accent: 'emerald',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 3.2: Mood & the Four Figures of Categorical Syllogisms',
+      content:
+        'Mood is the 3-letter arrangement of proposition types (A, E, I, O) from Major Premise → Minor Premise → Conclusion (e.g., AAA, EIO)—it tells you quantity and quality, NOT middle-term position. Figure refers strictly to the position of the Middle Term (M) inside the Major and Minor premises. There are exactly 4 Figures.',
+      accent: 'violet',
+      diagrams: [
+        {
+          kind: 'syllogism-figures',
+          title: 'Visual Map — Four Figures of Categorical Syllogisms',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Summary of the Four Figures (Memorise for UGC NET)',
+          headers: ['Figure', 'Major Premise', 'Minor Premise', 'Position of Middle Term (M)'],
+          rows: [
+            ['Figure 1', 'M – P', 'S – M', 'Subject, then Predicate (\\ diagonal)'],
+            ['Figure 2', 'P – M', 'S – M', 'Predicate, then Predicate (right |)'],
+            ['Figure 3', 'M – P', 'M – S', 'Subject, then Subject (left |)'],
+            ['Figure 4', 'P – M', 'M – S', 'Predicate, then Subject (/ diagonal)'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Mood AAA Notation',
+          formula: 'Major (A): All M are P  |  Minor (A): All S are M  |  Conclusion (A): All S are P',
+          example: 'All humans are mortal (A). All Indians are humans (A). → All Indians are mortal (A).',
+          result: 'Mood: AAA  ·  Figure: 1 (Barbara)',
+          category: 'MOOD NOTATION',
+          accent: 'blue',
+        },
+        {
+          label: 'Mood EIO Notation',
+          formula: 'Major (E): No M are P  |  Minor (I): Some S are M  |  Conclusion (O): Some S are not P',
+          example: 'Valid in ALL four figures: Ferio (1), Festino (2), Ferison (3), Fresison (4).',
+          result: 'Mood: EIO (valid in Figs 1–4)',
+          category: 'HIGH YIELD',
+          accent: 'violet',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 3.3: Combination of Mood & Figure — 19 Traditional Valid Forms',
+      content:
+        'Combining Mood (3 letters) with Figure (1–4) creates a unique syllogistic form (e.g., AAA–1 = Barbara). Traditionally, there are 19 valid moods across the 4 figures. Under modern Boolean logic, forms requiring existential assumptions (such as Darapti, Felapton, Bramantip, and Fesapo) are not valid without assuming classes are non-empty.',
+      accent: 'teal',
+      diagrams: [
+        {
+          kind: 'bar-chart',
+          title: 'Traditional Valid Moods per Figure (Total = 19)',
+          subtitle: 'Figure 3 holds the most traditional valid moods (6), followed by Figure 4 (5)',
+          unit: 'moods',
+          bars: [
+            { label: 'Figure 1 (Barbara, Celarent, Darii, Ferio)', value: 4, color: 'blue' },
+            { label: 'Figure 2 (Cesare, Camestres, Festino, Baroco)', value: 4, color: 'teal' },
+            { label: 'Figure 3 (Darapti, Disamis, Datisi, Felapton, Bocardo, Ferison)', value: 6, color: 'violet' },
+            { label: 'Figure 4 (Bramantip, Camenes, Dimaris, Fesapo, Fresison)', value: 5, color: 'amber' },
+          ],
+        },
+      ],
+      tables: [
+        {
+          caption: 'All 19 Traditional Valid Syllogistic Moods',
+          headers: ['Figure', 'Valid Moods (Traditional Names)'],
+          rows: [
+            ['Figure 1 (4)', 'AAA – Barbara  |  EAE – Celarent  |  AII – Darii  |  EIO – Ferio'],
+            ['Figure 2 (4)', 'EAE – Cesare  |  AEE – Camestres  |  EIO – Festino  |  AOO – Baroco'],
+            ['Figure 3 (6)', 'AAI – Darapti*  |  IAI – Disamis  |  AII – Datisi  |  EAO – Felapton*  |  OAO – Bocardo  |  EIO – Ferison'],
+            ['Figure 4 (5)', 'AAI – Bramantip*  |  AEE – Camenes  |  IAI – Dimaris  |  EAO – Fesapo*  |  EIO – Fresison'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Exam Note: *Starred forms require existential assumptions under modern Boolean interpretation.',
+        'Instant Anchor: Remember Figure 1’s big four — Barbara (AAA), Celarent (EAE), Darii (AII), Ferio (EIO).',
+      ],
+    },
+    {
+      heading: 'Lesson 3.4: 8 Conditions for Validity & Undistributed Middle Fallacy',
+      content:
+        'A valid categorical syllogism must satisfy all 8 traditional structural rules. Violating even a single rule creates a formal fallacy—most commonly Undistributed Middle, Illicit Major, Illicit Minor, or Exclusive Premises.',
+      accent: 'rose',
+      formulas: [
+        {
+          label: 'Invalid Syllogism — Undistributed Middle',
+          formula: 'All P are M (A)  +  All S are M (A)  ⇏  All S are P',
+          example: 'All dogs are animals. All cats are animals. → Therefore, all cats are dogs.',
+          result: 'INVALID — Fallacy of Undistributed Middle',
+          note: 'In both A propositions, the predicate "animals" (M) is undistributed.',
+          category: 'FORMAL FALLACY',
+          accent: 'rose',
+        },
+      ],
+      keyPoints: [
+        'Rule 1: Must contain EXACTLY three terms (avoid Fallacy of Four Terms).',
+        'Rule 2: The Middle Term (M) must be distributed AT LEAST ONCE (else Undistributed Middle).',
+        'Rule 3: No term may be distributed in the conclusion unless distributed in its premise (else Illicit Major / Illicit Minor).',
+        'Rule 4: Two negative premises cannot yield a valid conclusion (else Exclusive Premises).',
+        'Rule 5: If one premise is negative, the conclusion MUST be negative.',
+        'Rule 6: Two affirmative premises cannot yield a negative conclusion.',
+        'Rule 7: Two particular premises cannot yield a valid conclusion.',
+        'Rule 8: If one premise is particular, the conclusion MUST be particular.',
+      ],
+    },
+    {
+      heading: 'Lesson 3.5: Solved Exam Examples & Chapter 3 Final Revision Sheet',
+      content:
+        'Follow this 3-step UGC NET exam method on every question: (1) Find conclusion S–P to label Major (P), Minor (S), and Middle (M); (2) Write proposition letters (A, E, I, O) to get Mood; (3) Locate M in Major & Minor premises to get Figure.',
+      accent: 'emerald',
+      formulas: [
+        {
+          label: 'Solved Example 1 (Celarent)',
+          formula: 'No reptiles are mammals (E)  ·  All snakes are reptiles (A)  →  No snakes are mammals (E)',
+          example: 'S = Snakes, P = Mammals, M = Reptiles → Major: M–P (E), Minor: S–M (A), Conclusion: S–P (E).',
+          result: 'EAE – Figure 1 (Celarent)',
+          category: 'SOLVED PYQ',
+          accent: 'blue',
+        },
+        {
+          label: 'Solved Example 2 (Darii)',
+          formula: 'All poets are creative (A)  ·  Some teachers are poets (I)  →  Some teachers are creative (I)',
+          example: 'S = Teachers, P = Creative, M = Poets → Major: M–P (A), Minor: S–M (I), Conclusion: S–P (I).',
+          result: 'AII – Figure 1 (Darii)',
+          category: 'SOLVED PYQ',
+          accent: 'emerald',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Chapter 3 Final Revision Sheet (Quick Recall)',
+          headers: ['Concept', 'Remember'],
+          rows: [
+            ['Syllogism', '2 premises + 1 conclusion (3 propositions, 3 terms)'],
+            ['Major term (P)', 'Predicate of the conclusion'],
+            ['Minor term (S)', 'Subject of the conclusion'],
+            ['Middle term (M)', 'Present in both premises, absent from conclusion'],
+            ['Mood', '3-letter A, E, I, O combination (Major → Minor → Conclusion)'],
+            ['Figure', 'Position of middle term (M) in the two premises'],
+            ['Number of figures', '4 Figures (Fig 1: M–P/S–M, Fig 2: P–M/S–M, Fig 3: M–P/M–S, Fig 4: P–M/M–S)'],
+            ['Traditional valid moods', '19 total (4 + 4 + 6 + 5)'],
+            ['AAA–1 / EAE–1 / AII–1 / EIO–1', 'Barbara / Celarent / Darii / Ferio'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 4.1: What is a Fallacy & Taxonomy Map (Formal vs. Informal)',
+      accent: 'rose',
+      content:
+        'A fallacy is an error or mistake in reasoning that makes an argument logically defective or misleading. A fallacious argument may sound convincing on the surface, yet its conclusion does not properly follow from its premises. Fallacies are broadly divided into two families: Formal Fallacies (errors in logical structure or form) and Informal Fallacies (errors arising from language, relevance, weak evidence, or hidden assumptions).',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Introductory Fallacy Example (Affirming the Consequent)',
+          premises: ['All doctors are educated.', 'Ravi is educated.'],
+          conclusion: 'Therefore, Ravi must be a doctor. (INVALID — many educated people are not doctors)',
+        },
+        {
+          kind: 'concept-tree',
+          title: 'Complete Taxonomy of Fallacies (UGC NET Paper 1)',
+          root: 'Fallacies (Errors in Reasoning)',
+          branches: [
+            {
+              label: 'Formal Fallacies',
+              subtitle: 'Errors in structure / form',
+              accent: 'rose',
+              items: [
+                'Undistributed Middle',
+                'Illicit Major',
+                'Illicit Minor',
+                'Four Terms (Quaternio Terminorum)',
+                'Affirming the Consequent',
+                'Denying the Antecedent',
+              ],
+            },
+            {
+              label: 'Informal — Relevance',
+              subtitle: 'Irrelevant premises',
+              accent: 'amber',
+              items: [
+                'Ad Hominem',
+                'Ad Populum',
+                'Ad Baculum',
+                'Ad Misericordiam',
+                'Ad Verecundiam',
+                'Red Herring',
+                'Straw Man',
+              ],
+            },
+            {
+              label: 'Informal — Weak Induction',
+              subtitle: 'Weak evidence / causal leap',
+              accent: 'blue',
+              items: [
+                'Hasty Generalisation',
+                'False Cause (Post Hoc)',
+                'Slippery Slope',
+                'Weak Analogy',
+              ],
+            },
+            {
+              label: 'Informal — Presumption',
+              subtitle: 'Unproven hidden assumptions',
+              accent: 'violet',
+              items: [
+                'Begging the Question',
+                'Complex Question',
+                'False Dilemma',
+              ],
+            },
+            {
+              label: 'Informal — Ambiguity',
+              subtitle: 'Shifts in meaning / grammar',
+              accent: 'teal',
+              items: [
+                'Equivocation',
+                'Amphiboly',
+                'Composition',
+                'Division',
+              ],
+            },
+          ],
+        },
+      ],
+      keyPoints: [
+        'Formal Fallacy = broken logical skeleton (even if every premise happens to be true, the conclusion does not follow).',
+        'Informal Fallacy = defective content, emotion, ambiguity, false assumption, or insufficient evidence.',
+        'Classic Exam Shortcut: If the error can be spotted using only symbols (A, E, I, O, S, P, M, or If P → Q), it is FORMAL.',
+      ],
+    },
+    {
+      heading: 'Lesson 4.2: Part A — Formal Fallacies (6 Structural Errors)',
+      accent: 'blue',
+      content:
+        'Formal fallacies violate the structural rules of categorical syllogisms or conditional (hypothetical) arguments. Master all six forms below so you can instantly recognize invalid structures in UGC NET exams.',
+      formulas: [
+        {
+          label: 'Undistributed Middle',
+          formula: 'All dogs are animals.  ·  All cats are animals.  →  All cats are dogs.',
+          example: 'M = Animals is the predicate of two A-propositions, so M is undistributed in both premises.',
+          result: 'Invalid — M never links S and P',
+          category: 'SYLLOGISTIC',
+          accent: 'rose',
+        },
+        {
+          label: 'Illicit Major',
+          formula: 'All cats are animals.  ·  No dogs are cats.  →  No dogs are animals.',
+          example: 'Major term P = Animals is distributed in the E-conclusion (No dogs are animals) but undistributed in the A-premise.',
+          result: 'Invalid — Major term over-extended',
+          category: 'SYLLOGISTIC',
+          accent: 'rose',
+        },
+        {
+          label: 'Illicit Minor',
+          formula: 'All dogs are animals.  ·  All dogs are mammals.  →  All mammals are animals.',
+          example: 'Minor term S = Mammals is distributed in the A-conclusion (All mammals...) but undistributed in the minor premise.',
+          result: 'Invalid — Minor term over-extended',
+          category: 'SYLLOGISTIC',
+          accent: 'rose',
+        },
+        {
+          label: 'Four Terms (Quaternio Terminorum)',
+          formula: 'All banks lend money.  ·  The river edge is a bank.  →  The river edge lends money.',
+          example: '"Bank" shifts meaning between financial institution and riverbank, creating 4 terms instead of 3.',
+          result: 'Invalid — Syllogism allows exactly 3 terms',
+          category: 'SYLLOGISTIC',
+          accent: 'amber',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Invalid Conditional Reasoning Forms (Hypothetical Syllogism Traps)',
+          headers: ['Fallacy Name', 'Logical Form', 'Exam Example', 'Why Invalid?'],
+          rows: [
+            [
+              'Affirming the Consequent',
+              'If P → Q; Q; ∴ P',
+              'If it rains, the road is wet. The road is wet. Therefore, it rained.',
+              'The road could be wet from a sprinkler or burst pipe (other causes of Q).',
+            ],
+            [
+              'Denying the Antecedent',
+              'If P → Q; ¬P; ∴ ¬Q',
+              'If Ravi is a professor, he is educated. Ravi is not a professor. Therefore, he is not educated.',
+              'Non-professors can still be educated (¬P does not force ¬Q).',
+            ],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Valid conditional counterparts (NOT fallacies): Modus Ponens (If P → Q; P; ∴ Q) and Modus Tollens (If P → Q; ¬Q; ∴ ¬P).',
+        'Remember: "Four Terms" can behave like Equivocation in a syllogism because one word disguises two distinct classes.',
+      ],
+    },
+    {
+      heading: 'Lesson 4.3: Part B — Fallacies of Relevance (7 Types)',
+      accent: 'amber',
+      content:
+        'Fallacies of relevance happen when the premises appeal to emotions, personal attacks, authority, threats, or distractions rather than logically relevant evidence supporting the conclusion.',
+      tables: [
+        {
+          caption: 'Fallacies of Relevance — Latin Names, Meanings & Examples',
+          headers: ['Fallacy', 'Latin / Alternate Name', 'Core Error', 'Classic Example'],
+          rows: [
+            [
+              'Ad Hominem',
+              'Against the person',
+              'Attacking the speaker’s character or background instead of their argument.',
+              '"Do not believe his economic policy; he was suspended in college."',
+            ],
+            [
+              'Ad Populum',
+              'Appeal to the people / Bandwagon',
+              'Claiming something is true solely because many people believe or buy it.',
+              '"Everyone buys this phone, so it must be the best phone."',
+            ],
+            [
+              'Ad Baculum',
+              'Appeal to force / stick',
+              'Using threats, intimidation, or fear instead of logical proof.',
+              '"Agree with my proposal or you will lose your job."',
+            ],
+            [
+              'Ad Misericordiam',
+              'Appeal to pity',
+              'Seeking acceptance through sympathy or hardship rather than evidence.',
+              '"Please pass me in the exam; my family will be heartbroken if I fail."',
+            ],
+            [
+              'Ad Verecundiam',
+              'Appeal to unqualified authority',
+              'Citing a famous person or authority outside their area of expertise.',
+              '"A film actor recommends this medicine, so it must cure the disease."',
+            ],
+            [
+              'Red Herring',
+              'Diversionary tactic',
+              'Introducing an irrelevant topic to divert attention from the real issue.',
+              'Asked about exam leaks, a leader switches to talking about new stadium construction.',
+            ],
+            [
+              'Straw Man',
+              'Distorting the opponent',
+              'Misrepresenting or exaggerating an opponent’s view to attack it easily.',
+              'A: "We should reduce plastic waste." B: "So you want to shut down all factories overnight!"',
+            ],
+          ],
+          highlightCol: 0,
+        },
+      ],
+      keyPoints: [
+        'Important distinction: Citing a qualified expert INSIDE their own field (e.g., a cardiologist on heart health) is valid expert testimony — NOT Ad Verecundiam.',
+        'Red Herring vs. Straw Man: Red Herring changes the subject completely; Straw Man stays on the topic but twists the opponent’s claim into an absurd version.',
+      ],
+    },
+    {
+      heading: 'Lesson 4.4: Fallacies of Weak Induction & Presumption (7 Types)',
+      accent: 'violet',
+      content:
+        'Weak induction fallacies draw conclusions from evidence that is too thin, coincidental, extreme, or mismatched. Fallacies of presumption sneak an unproven, controversial, or circular assumption directly into the argument or question.',
+      tables: [
+        {
+          caption: 'Weak Induction & Presumption Fallacies at a Glance',
+          headers: ['Group', 'Fallacy', 'What Goes Wrong', 'Example'],
+          rows: [
+            [
+              'Weak Induction',
+              'Hasty Generalisation',
+              'Drawing a sweeping conclusion from a very small or unrepresentative sample.',
+              '"I met two rude tourists from that city, so everyone there must be rude."',
+            ],
+            [
+              'Weak Induction',
+              'False Cause (Post Hoc)',
+              'Assuming event A caused event B simply because A happened before B (post hoc ergo propter hoc).',
+              '"I wore my blue shirt and passed the test, so my blue shirt made me pass."',
+            ],
+            [
+              'Weak Induction',
+              'Slippery Slope',
+              'Claiming one small step will inevitably trigger a chain of extreme disasters.',
+              '"If students use calculators in class, soon nobody will know math and society will collapse."',
+            ],
+            [
+              'Weak Induction',
+              'Weak Analogy',
+              'Comparing two things that are not meaningfully similar in the relevant respect.',
+              '"Schools are like factories; both should maximize output per hour with identical parts."',
+            ],
+            [
+              'Presumption',
+              'Begging the Question',
+              'Circular reasoning (Petitio Principii) — assuming the conclusion inside the premise.',
+              '"Honest people always tell the truth because people who never lie are honest."',
+            ],
+            [
+              'Presumption',
+              'Complex Question',
+              'Asking a loaded question that presupposes an unproven fact.',
+              '"Have you stopped cheating in exams?" (Assumes you were cheating before.)',
+            ],
+            [
+              'Presumption',
+              'False Dilemma',
+              'Presenting only two extreme options when reasonable alternatives exist (Either–Or).',
+              '"Either you agree with this rule or you are against quality education."',
+            ],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Post Hoc Memory Trigger',
+          formula: 'Correlation / Sequence (A before B)  ≠  Causation (A caused B)',
+          example: 'Superstitions, lucky charms, and rooster-crowing-before-sunrise arguments are False Cause.',
+          result: 'Post Hoc Ergo Propter Hoc',
+          category: 'WEAK INDUCTION',
+          accent: 'blue',
+        },
+        {
+          label: 'Begging the Question Test',
+          formula: 'Premise restates Conclusion in different words',
+          example: 'Conclusion is smuggled in as its own justification — a logical loop.',
+          result: 'Petitio Principii (Circular)',
+          category: 'PRESUMPTION',
+          accent: 'violet',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 4.5: Fallacies of Ambiguity (4 Language & Part–Whole Errors)',
+      accent: 'teal',
+      content:
+        'Fallacies of ambiguity happen when an argument exploits unclear wording, double meanings, awkward grammar, or improper shifts between the properties of parts and the properties of a whole.',
+      tables: [
+        {
+          caption: 'The 4 Fallacies of Ambiguity (with Opposite Pair: Composition vs. Division)',
+          headers: ['Fallacy', 'Source of Confusion', 'Classic Exam Example', 'Quick Cue'],
+          rows: [
+            [
+              'Equivocation',
+              'Same word used with two different meanings in one argument.',
+              '"A feather is light. What is light cannot be dark. Therefore, a feather cannot be dark."',
+              'Word meaning shifts ("light" weight vs. "light" color)',
+            ],
+            [
+              'Amphiboly',
+              'Ambiguous sentence structure or grammar (not a single word).',
+              '"The teacher saw the student with a telescope." (Who held the telescope?)',
+              'Grammar / phrasing ambiguity',
+            ],
+            [
+              'Composition',
+              'Assuming what is true of each PART must be true of the WHOLE.',
+              '"Every player on this team is excellent, so the team must be excellent."',
+              'PART → WHOLE ↑',
+            ],
+            [
+              'Division',
+              'Assuming what is true of the WHOLE must be true of each PART.',
+              '"India is a powerful nation, so every Indian citizen is powerful."',
+              'WHOLE → PART ↓',
+            ],
+          ],
+          highlightCol: 0,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Composition vs. Division Rule',
+          formula: 'Composition: Part → Whole (↑)   |   Division: Whole → Part (↓)',
+          example: 'Each brick is light ≠ the wall is light (Composition). The library is rich ≠ every single book is expensive (Division).',
+          result: 'Direction decides the fallacy',
+          category: 'EXAM TRAP',
+          accent: 'teal',
+        },
+        {
+          label: 'Equivocation vs. Amphiboly',
+          formula: 'Equivocation = 1 word, 2 meanings   |   Amphiboly = 1 sentence, 2 structures',
+          example: '"Bank" (money vs. river) is Equivocation; "Visiting relatives can be boring" is Amphiboly.',
+          result: 'Word vs. Grammar',
+          category: 'EXAM TRAP',
+          accent: 'emerald',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 4.6: Complete Fallacy Revision Table, Exam Pairs & Unit VI Progress',
+      accent: 'emerald',
+      content:
+        'Use this master chart and 19-row matching table for rapid pre-exam revision. UGC NET frequently tests match-the-following questions and close-pair distinctions between fallacies.',
+      diagrams: [
+        {
+          kind: 'bar-chart',
+          title: 'Fallacies Covered in Chapter 4 by Category',
+          subtitle: '24 total named fallacy types (6 Formal + 18 Informal)',
+          unit: ' types',
+          bars: [
+            { label: 'Formal', value: 6, color: 'rose' },
+            { label: 'Relevance', value: 7, color: 'amber' },
+            { label: 'Weak Ind.', value: 4, color: 'blue' },
+            { label: 'Presumption', value: 3, color: 'violet' },
+            { label: 'Ambiguity', value: 4, color: 'teal' },
+          ],
+        },
+      ],
+      tables: [
+        {
+          caption: 'Master Matching Table — 19 High-Yield Fallacies (UGC NET Revision)',
+          headers: ['#', 'Fallacy', 'Key Identifier / Trigger Phrase'],
+          rows: [
+            ['1', 'Ad Hominem', 'Attacks the person instead of the argument'],
+            ['2', 'Ad Populum', 'Appeals to popularity / majority ("everyone does it")'],
+            ['3', 'Ad Baculum', 'Appeals to threat, force, or fear'],
+            ['4', 'Ad Misericordiam', 'Appeals to pity or sympathy'],
+            ['5', 'Ad Verecundiam', 'Appeals to inappropriate / unqualified authority'],
+            ['6', 'Red Herring', 'Changes the subject to an irrelevant distraction'],
+            ['7', 'Straw Man', 'Distorts or exaggerates the opponent’s argument'],
+            ['8', 'Hasty Generalisation', 'Broad conclusion from too small a sample'],
+            ['9', 'False Cause (Post Hoc)', 'Assumes sequence ("before") proves causation'],
+            ['10', 'Slippery Slope', 'Predicts an extreme chain reaction without proof'],
+            ['11', 'Weak Analogy', 'Poor or irrelevant comparison between two things'],
+            ['12', 'Begging the Question', 'Circular reasoning (conclusion assumed in premise)'],
+            ['13', 'Complex Question', 'Loaded question containing an unproven assumption'],
+            ['14', 'False Dilemma', 'Only two extreme options presented ("either–or")'],
+            ['15', 'Equivocation', 'One word used with two different meanings'],
+            ['16', 'Amphiboly', 'Ambiguous grammar or sentence construction'],
+            ['17', 'Composition', 'Transfers property from PARTS → WHOLE'],
+            ['18', 'Division', 'Transfers property from WHOLE → PARTS'],
+            ['19', 'Undistributed Middle / Illicit Major / Illicit Minor', 'Formal syllogistic distribution rule violations'],
+          ],
+          highlightCol: 1,
+        },
+        {
+          caption: '6 Frequently Confused Exam Pairs',
+          headers: ['Pair', 'First Fallacy', 'Second Fallacy'],
+          rows: [
+            ['Formal vs. Informal', 'Error in logical structure / form', 'Error in language, relevance, evidence, or assumption'],
+            ['Red Herring vs. Straw Man', 'Changes the topic completely', 'Twists the opponent’s actual claim'],
+            ['Composition vs. Division', 'Part → Whole', 'Whole → Part'],
+            ['Equivocation vs. Amphiboly', 'Single word ambiguity', 'Sentence grammar ambiguity'],
+            ['Hasty Gen. vs. False Cause', 'Too small a sample', 'Timing confused with cause'],
+            ['Affirm. Conseq. vs. Deny. Antec.', 'If P→Q; Q ∴ P', 'If P→Q; ¬P ∴ ¬Q'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+      keyPoints: [
+        'Unit VI Progress Checklist — Completed Chapters: 1. Structure of Arguments  ·  2. Categorical Propositions (A, E, I, O)  ·  3. Mood and Figure of Syllogisms  ·  4. Formal and Informal Fallacies.',
+        'Next up in Unit VI: Classical Square of Opposition (deep drill), Venn diagram validity checks, Deductive vs. Inductive reasoning, Analogies, and Indian Logic (Pramanas & Hetvabhasa).',
+      ],
+    },
+    {
+      heading: 'Lesson 5.1: Three Main Uses of Language (Informative, Expressive & Directive)',
+      accent: 'blue',
+      content:
+        'This chapter is important for UGC NET because questions frequently ask you to identify the purpose of a statement, distinguish types of meaning, and match terms with their definitions. Language is commonly used in three main ways depending on the speaker’s intent—not merely the sentence’s grammatical form.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Three Main Uses of Language',
+          root: 'Uses of Language (By Speaker Purpose)',
+          branches: [
+            {
+              label: '1. Informative Use',
+              subtitle: 'Purpose: To inform',
+              accent: 'blue',
+              items: [
+                'Gives facts or claims that can be true or false',
+                'Example: “Hyderabad is the capital of Telangana.”',
+                'Used in textbooks, reports, and logical premises',
+              ],
+            },
+            {
+              label: '2. Expressive Use',
+              subtitle: 'Purpose: To express feelings',
+              accent: 'rose',
+              items: [
+                'Expresses emotions, feelings, or attitudes',
+                'Example: “What a wonderful day!”',
+                'Not normally evaluated as true or false',
+              ],
+            },
+            {
+              label: '3. Directive Use',
+              subtitle: 'Purpose: To direct action',
+              accent: 'amber',
+              items: [
+                'Influences someone’s actions or behaviour',
+                'Includes commands, requests, and instructions',
+                'Example: “Please submit your assignment tomorrow.”',
+              ],
+            },
+          ],
+        },
+      ],
+      formulas: [
+        {
+          label: 'Exam Golden Rule — Function Over Grammar',
+          formula: 'Identify WHAT the speaker is trying to do  ≠  Sentence’s grammatical form',
+          example: '“Could you close the door?” looks like a question grammatically, yet its real purpose is a request.',
+          result: 'Directive Use',
+          category: 'EXAM TIP',
+          accent: 'amber',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Quick Comparison — 3 Uses of Language',
+          headers: ['Use', 'Primary Purpose', 'Can be True / False?', 'Example'],
+          rows: [
+            ['Informative', 'Communicate facts / claims', 'Yes', '“Hyderabad is the capital of Telangana.”'],
+            ['Expressive', 'Show feelings, emotions, attitudes', 'No (expressive)', '“What a wonderful day!”'],
+            ['Directive', 'Guide actions, request, command', 'No (obeyed / ignored)', '“Please submit your assignment tomorrow.”'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 5.2: Emotive vs. Neutral Language',
+      accent: 'rose',
+      content:
+        'Emotive language adds strong emotional colouring to shape a listener’s attitude, whereas neutral language conveys plain factual information without emotional charge. In logical argument analysis, spotting emotive phrasing helps prevent feelings from distracting you from the actual evidence.',
+      tables: [
+        {
+          caption: 'Emotive Language vs. Neutral Language',
+          headers: ['Emotive Language (Emotional Response)', 'Neutral Language (Objective Information)'],
+          rows: [
+            ['Creates an emotional response', 'Communicates information without strong emotional colouring'],
+            ['“The politician made a shocking speech.”', '“The politician delivered a speech.”'],
+            ['“That building is a magnificent masterpiece.”', '“That building is an architectural structure.”'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Important distinction: Emotive language can influence people’s attitudes and subtly prejudice judgment.',
+        'When evaluating an argument for UGC NET, strip away emotive adjectives to isolate the neutral factual claim being made.',
+      ],
+    },
+    {
+      heading: 'Lesson 5.3: Denotation and Connotation (Literal vs. Associated Meaning)',
+      accent: 'emerald',
+      content:
+        'These two concepts are frequently tested in UGC NET Paper 1. Denotation gives the literal or direct meaning of a word, while Connotation captures its associated, suggested, or emotional meaning.',
+      formulas: [
+        {
+          label: 'Memory Trick — Denotation vs. Connotation',
+          formula: 'Denotation = Dictionary meaning   |   Connotation = Associated / emotional meaning',
+          example: '“Home” → Denotation: a place where someone lives.  Connotation: comfort, family, belonging, security.',
+          result: 'D = Dictionary · C = Colouring',
+          category: 'MEMORY TRICK',
+          accent: 'emerald',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Denotation vs. Connotation — Classic Word Examples',
+          headers: ['Word', 'Denotation (Literal Meaning)', 'Possible Connotation (Associated Meaning)'],
+          rows: [
+            ['Home', 'A place where someone lives', 'Comfort, family, belonging, security'],
+            ['Rose', 'A type of flower', 'Love, beauty'],
+            ['Snake', 'A type of reptile', 'Deception or danger'],
+            ['Childlike', 'Having qualities of a child', 'Innocence (positive)'],
+            ['Childish', 'Having qualities associated with an immature child', 'Immaturity (negative)'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      keyPoints: [
+        'Two words can share almost the same denotation yet carry opposite connotations (e.g., “childlike” = positive innocence vs. “childish” = negative immaturity).',
+      ],
+    },
+    {
+      heading: 'Lesson 5.4: Intension and Extension (Inverse Relationship)',
+      accent: 'violet',
+      content:
+        'Intension and extension are related to meaning, though they are distinct from connotation and denotation. Intension is the set of defining attributes or qualities of a term; Extension is the collection of all actual objects or individuals to which the term applies.',
+      formulas: [
+        {
+          label: 'Example: The Term “Triangle”',
+          formula: 'Intension = defining attributes   |   Extension = all actual members',
+          example: 'Intension: a closed plane figure with three straight sides and three angles.  Extension: all actual triangles of every size and shape.',
+          result: 'Inverse Relationship Rule',
+          category: 'DEFINITION',
+          accent: 'violet',
+        },
+        {
+          label: 'Law of Inverse Variation',
+          formula: 'As Intension ↑ (more defining conditions)  ⇒  Extension ↓ (fewer members covered)',
+          example: 'Living beings (broadest) → Animals (narrower) → Mammals (still narrower).',
+          result: 'Intension ∝ 1 / Extension',
+          category: 'CORE LAW',
+          accent: 'blue',
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'concentric-hierarchy',
+          title: 'Nested Sets — Living Beings ⊃ Animals ⊃ Mammals',
+          subtitle: 'Each inner layer adds defining conditions (higher intension) and shrinks membership (lower extension).',
+          layers: [
+            {
+              label: 'Living Beings',
+              detail: 'Broad extension · Fewer defining conditions',
+              accent: 'blue',
+            },
+            {
+              label: 'Animals',
+              detail: 'Narrower extension · More defining conditions',
+              accent: 'teal',
+            },
+            {
+              label: 'Mammals',
+              detail: 'Still narrower extension · Most defining conditions',
+              accent: 'violet',
+            },
+          ],
+        },
+        {
+          kind: 'bar-chart',
+          title: 'Inverse Trend Illustration (Relative Extension Breadth)',
+          subtitle: 'Conceptual comparison showing shrinking extension as specificity increases',
+          unit: '%',
+          bars: [
+            { label: 'Living Beings (low intension)', value: 100, color: 'blue' },
+            { label: 'Animals (medium intension)', value: 55, color: 'teal' },
+            { label: 'Mammals (high intension)', value: 18, color: 'violet' },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 5.5: Ambiguity (Lexical & Structural) vs. Vagueness',
+      accent: 'teal',
+      content:
+        'Ambiguity and vagueness are two distinct language problems in reasoning. A word or sentence is ambiguous when it has two or more distinct meanings; a word is vague when its meaning has unclear, fuzzy boundaries with no exact cutoff point.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Ambiguity vs. Vagueness at a Glance',
+          root: 'Unclear Language in Reasoning',
+          branches: [
+            {
+              label: 'Lexical Ambiguity',
+              subtitle: '1 word · multiple meanings',
+              accent: 'blue',
+              items: [
+                '“Bank” — financial institution vs. river side',
+                '“Light” — illumination vs. not heavy',
+                '“Crane” — bird vs. lifting machine',
+              ],
+            },
+            {
+              label: 'Structural Ambiguity (Amphiboly)',
+              subtitle: 'Grammar allows multiple readings',
+              accent: 'teal',
+              items: [
+                '“I saw the man with a telescope.”',
+                '“Visiting relatives can be boring.”',
+                '“I saw the student with binoculars.”',
+              ],
+            },
+            {
+              label: 'Vagueness',
+              subtitle: 'Unclear boundary · degree uncertain',
+              accent: 'amber',
+              items: [
+                'Tall, Rich, Young, Near, Beautiful',
+                'No universally fixed height makes someone “tall”',
+                'Problem of degree rather than double meaning',
+              ],
+            },
+          ],
+        },
+      ],
+      tables: [
+        {
+          caption: 'Key Difference — Ambiguity vs. Vagueness',
+          headers: ['Feature', 'Ambiguity', 'Vagueness'],
+          rows: [
+            ['Core Issue', 'Multiple distinct meanings', 'Unclear boundaries'],
+            ['Classic Example', '“Bank” (river edge / money)', '“Tall” (no exact height cutoff)'],
+            ['What Shifts?', 'Meaning can change between senses', 'Degree / borderline case is uncertain'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 5.6: Chapter 5 Master Distinctions Table (Exam Revision)',
+      accent: 'amber',
+      content:
+        'Review this single-glance 9-row table before attempting the Chapter 5 assessment. Every row corresponds directly to frequent UGC NET matching and assertion-reason questions.',
+      tables: [
+        {
+          caption: 'Important Distinctions for the Exam — Chapter 5 Quick Recall',
+          headers: ['Concept', 'Meaning', 'Example'],
+          rows: [
+            ['Informative', 'Gives information', 'Water boils at a certain temperature under standard pressure.'],
+            ['Expressive', 'Shows emotion', 'I am delighted!'],
+            ['Directive', 'Seeks action', 'Close the window.'],
+            ['Denotation', 'Literal meaning', 'Rose = a flower'],
+            ['Connotation', 'Associated meaning', 'Rose = love'],
+            ['Intension', 'Defining attributes', 'Triangle has three sides'],
+            ['Extension', 'Objects covered by a term', 'All triangles'],
+            ['Ambiguity', 'More than one meaning', 'Bank'],
+            ['Vagueness', 'Unclear boundary', 'Tall'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Unit VI Progress Checklist — Completed Chapters: 1. Structure of Arguments  ·  2. Categorical Propositions (A, E, I, O)  ·  3. Mood and Figure of Syllogisms  ·  4. Formal and Informal Fallacies  ·  5. Uses of Language, Connotation & Denotation.',
+      ],
+    },
+    {
+      heading: 'Lesson 6.1: Quick Revision — Four Categorical Propositions (A, E, I, O)',
+      accent: 'blue',
+      content:
+        'This is an important topic in UGC NET Paper 1. Questions commonly test the logical relationships between four standard categorical propositions: A, E, I, and O. Lock in the four forms before mapping them onto the Square of Opposition.',
+      tables: [
+        {
+          caption: 'Quick Revision — The 4 Categorical Propositions',
+          headers: ['Type', 'Proposition Name', 'Quick Code', 'Example'],
+          rows: [
+            ['A', 'Universal Affirmative', 'All', 'All students are intelligent.'],
+            ['E', 'Universal Negative', 'None / No', 'No students are intelligent.'],
+            ['I', 'Particular Affirmative', 'Some', 'Some students are intelligent.'],
+            ['O', 'Particular Negative', 'Some … not', 'Some students are not intelligent.'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'aeio-venn-grid',
+          title: 'Visual Venn Reference — A, E, I, O Propositions',
+        },
+      ],
+      keyPoints: [
+        'Memory Anchor: A = All  ·  E = None  ·  I = Some  ·  O = Some … not.',
+        'Top row of the Square = Universals (A, E). Bottom row of the Square = Particulars (I, O).',
+      ],
+    },
+    {
+      heading: 'Lesson 6.2: The Classical Square of Opposition (Interactive Visual Map)',
+      accent: 'violet',
+      content:
+        'The Square of Opposition shows the four logical relationships among A, E, I, and O propositions sharing the same subject and predicate terms. A and E sit at the top; I and O sit at the bottom; diagonals connect contradictory pairs.',
+      diagrams: [
+        {
+          kind: 'square-of-opposition',
+          title: 'Classical Square of Opposition (A, E, I, O)',
+        },
+        {
+          kind: 'concept-tree',
+          title: 'Four Relationships of the Classical Square',
+          root: 'Square of Opposition Relationships',
+          branches: [
+            {
+              label: 'Contradictory',
+              subtitle: 'Pairs: A–O, E–I',
+              accent: 'violet',
+              items: [
+                'Cannot both be true AND cannot both be false',
+                'Always have strictly opposite truth values',
+                'Diagonal lines across the square',
+              ],
+            },
+            {
+              label: 'Contrary',
+              subtitle: 'Pair: A–E (top edge)',
+              accent: 'rose',
+              items: [
+                'Cannot both be true',
+                'CAN both be false',
+                'Between Universal Affirmative & Universal Negative',
+              ],
+            },
+            {
+              label: 'Subcontrary',
+              subtitle: 'Pair: I–O (bottom edge)',
+              accent: 'amber',
+              items: [
+                'Cannot both be false',
+                'CAN both be true',
+                'Between Particular Affirmative & Particular Negative',
+              ],
+            },
+            {
+              label: 'Subalternation',
+              subtitle: 'Pairs: A→I, E→O (sides)',
+              accent: 'teal',
+              items: [
+                'Universal = Superaltern · Particular = Subaltern',
+                'Truth flows downward (A→I, E→O)',
+                'Falsity flows upward (I→A, O→E) in traditional logic',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 6.3: Deep Dive — Contradictory, Contrary, Subcontrary & Subalternation',
+      accent: 'emerald',
+      content:
+        'Study each relationship with concrete examples and exam shortcuts. Contradictories always flip; Contraries rule out both-true; Subcontraries rule out both-false; Subalternation links universal to particular under traditional existential import.',
+      formulas: [
+        {
+          label: '1. Contradictory (A ↔ O, E ↔ I)',
+          formula: 'Cannot BOTH be True   AND   Cannot BOTH be False',
+          example: 'A: "All birds can fly."  vs.  O: "Some birds cannot fly."',
+          result: 'Always opposite truth values',
+          category: 'EXAM SHORTCUT',
+          accent: 'violet',
+        },
+        {
+          label: '2. Contrary (A ↔ E)',
+          formula: 'Cannot BOTH be True   ·   CAN both be False',
+          example: 'A: "All students are intelligent."  vs.  E: "No students are intelligent." (Both false if some are and some are not.)',
+          result: 'Contraries cannot both be true',
+          category: 'EXAM SHORTCUT',
+          accent: 'rose',
+        },
+        {
+          label: '3. Subcontrary (I ↔ O)',
+          formula: 'Cannot BOTH be False   ·   CAN both be True',
+          example: 'I: "Some students are intelligent."  vs.  O: "Some students are not intelligent." (Both can be true together.)',
+          result: 'Subcontraries cannot both be false',
+          category: 'EXAM SHORTCUT',
+          accent: 'amber',
+        },
+        {
+          label: '4. Subalternation (A → I, E → O)',
+          formula: 'Truth flows DOWNWARD (U → P)   |   Falsity flows UPWARD (P → U)',
+          example: 'In traditional logic: A true ⇒ I true; E true ⇒ O true; I false ⇒ A false; O false ⇒ E false.',
+          result: 'Superaltern ↔ Subaltern',
+          category: 'TRADITIONAL LOGIC',
+          accent: 'teal',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Contradictory Flip Table (Always Opposite)',
+          headers: ['If One Proposition Is…', 'The Other Must Be…'],
+          rows: [
+            ['A is True', 'O is False'],
+            ['A is False', 'O is True'],
+            ['E is True', 'I is False'],
+            ['E is False', 'I is True'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Important UGC NET Distinction — Traditional vs. Modern Boolean Logic: The traditional Square of Opposition assumes existential import for universal propositions in subalternation (assuming the subject class is non-empty).',
+        'In modern Boolean logic, universal propositions do NOT automatically imply that members of the subject class exist—so A true does NOT necessarily imply I true, and E true does NOT necessarily imply O true.',
+      ],
+    },
+    {
+      heading: 'Lesson 6.4: Master Truth-Value Deduction Matrix & Memory Tricks',
+      accent: 'amber',
+      content:
+        'Use this complete 8-row deduction table to solve any “If X is True/False, what is Y?” question in seconds. In traditional logic, the Contradictory diagonal is always forced, while “Undetermined” means either True or False is logically possible.',
+      tables: [
+        {
+          caption: 'Complete Traditional Square — Truth-Value Deduction Matrix',
+          headers: ['Given Truth Value', 'A (All S are P)', 'E (No S are P)', 'I (Some S are P)', 'O (Some S are not P)'],
+          rows: [
+            ['A is TRUE', 'TRUE', 'False', 'True', 'False'],
+            ['A is FALSE', 'FALSE', 'Undetermined', 'Undetermined', 'True'],
+            ['E is TRUE', 'False', 'TRUE', 'False', 'True'],
+            ['E is FALSE', 'Undetermined', 'FALSE', 'True', 'Undetermined'],
+            ['I is TRUE', 'Undetermined', 'False', 'TRUE', 'Undetermined'],
+            ['I is FALSE', 'False', 'True', 'FALSE', 'True'],
+            ['O is TRUE', 'False', 'Undetermined', 'Undetermined', 'TRUE'],
+            ['O is FALSE', 'True', 'False', 'True', 'FALSE'],
+          ],
+          highlightCol: 0,
+        },
+        {
+          caption: 'Complete Relationship Summary Table',
+          headers: ['Relationship', 'Pair', 'Main Rule', 'Memory Trick'],
+          rows: [
+            ['Contradictory', 'A–O, E–I', 'Cannot both be true or both false', 'Opposite in every case'],
+            ['Contrary', 'A–E', 'Cannot both be true', 'Not both true'],
+            ['Subcontrary', 'I–O', 'Cannot both be false', 'Not both false'],
+            ['Subalternation', 'A–I, E–O', 'Truth ↓ · Falsity ↑ (traditional logic)', 'Universal to particular'],
+          ],
+          highlightCol: 3,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 6.5: Worked Exam Examples & Unit VI Progress',
+      accent: 'teal',
+      content:
+        'Walk through these three classic UGC NET Square of Opposition deductions before taking the 10-question Chapter 6 assessment.',
+      formulas: [
+        {
+          label: 'Worked Example 1 — Contradictory',
+          formula: 'Given: A is TRUE   →   Find truth value of O',
+          example: 'A and O are contradictory pairs on the diagonal of the square, so they always have opposite truth values.',
+          result: 'O is FALSE',
+          category: 'SOLVED PYQ',
+          accent: 'violet',
+        },
+        {
+          label: 'Worked Example 2 — Contrary',
+          formula: 'Given: E is FALSE   →   Find truth value of A',
+          example: 'A and E are contrary: they cannot both be true, BUT both can be false simultaneously.',
+          result: 'A is UNDETERMINED',
+          category: 'SOLVED PYQ',
+          accent: 'rose',
+        },
+        {
+          label: 'Worked Example 3 — Subalternation (Traditional)',
+          formula: 'Given: I is FALSE   →   Find truth value of A',
+          example: 'A is the superaltern of I. In traditional logic, falsity flows upward from particular (I) to universal (A).',
+          result: 'A is FALSE',
+          category: 'SOLVED PYQ',
+          accent: 'teal',
+        },
+      ],
+      keyPoints: [
+        'Unit VI Progress Checklist — Completed Chapters: 1. Structure of Arguments  ·  2. Categorical Propositions (A, E, I, O)  ·  3. Mood and Figure of Syllogisms  ·  4. Formal and Informal Fallacies  ·  5. Uses of Language, Connotation & Denotation  ·  6. Classical Square of Opposition.',
+      ],
+    },
+    {
+      heading: 'Lesson 7.1: What is Reasoning? (Deductive vs. Inductive Overview)',
+      accent: 'blue',
+      content:
+        'Reasoning is the process of drawing a conclusion from one or more statements called premises. This chapter is heavily tested in UGC NET Paper 1—questions frequently contrast deductive and inductive arguments, validity, soundness, strength, and cogency.',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Classic Reasoning Structure',
+          premises: ['All humans are mortal.', 'Socrates is a human.'],
+          conclusion: 'Therefore, Socrates is mortal.',
+        },
+        {
+          kind: 'concept-tree',
+          title: 'Two Major Types of Logical Reasoning',
+          root: 'Logical Reasoning (Premises → Conclusion)',
+          branches: [
+            {
+              label: '1. Deductive Reasoning',
+              subtitle: 'Exam Keyword: NECESSITY',
+              accent: 'blue',
+              items: [
+                'Conclusion follows necessarily if valid',
+                'Often moves General → Specific',
+                'Evaluated by Validity & Soundness',
+                'Probability does NOT determine validity',
+              ],
+            },
+            {
+              label: '2. Inductive Reasoning',
+              subtitle: 'Exam Keyword: PROBABILITY',
+              accent: 'emerald',
+              items: [
+                'Conclusion is probable, not guaranteed',
+                'Often moves Specific → General',
+                'Evaluated by Strength & Cogency',
+                'New evidence can revise the conclusion',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 7.2: Deductive vs. Inductive Comparison & Key Examples',
+      accent: 'emerald',
+      content:
+        'Memorize the parallel vocabulary between the two families. Important nuance: “general-to-specific” and “specific-to-general” are helpful patterns, NOT absolute definitions—deduction and induction are distinguished primarily by the intended degree of logical support.',
+      formulas: [
+        {
+          label: 'Deductive Example (Necessity)',
+          formula: 'All mammals are warm-blooded  ·  All whales are mammals  →  All whales are warm-blooded',
+          example: 'If the premises are accepted, the conclusion is logically guaranteed.',
+          result: 'DEDUCTIVE (Necessary)',
+          category: 'DEDUCTION',
+          accent: 'blue',
+        },
+        {
+          label: 'Inductive Example (Probability)',
+          formula: 'The sun has risen every day in my observations  →  It will probably rise tomorrow',
+          example: 'Past observation supports the conclusion strongly, though without strict deductive certainty.',
+          result: 'INDUCTIVE (Probable)',
+          category: 'INDUCTION',
+          accent: 'emerald',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Deductive vs. Inductive Reasoning — Complete Comparison',
+          headers: ['Basis', 'Deductive Reasoning', 'Inductive Reasoning'],
+          rows: [
+            ['Nature', 'Necessary conclusion', 'Probable conclusion'],
+            ['Primary Evaluation', 'Validity / Invalidity', 'Strength / Weakness'],
+            ['Strongest Standard', 'Soundness', 'Cogency'],
+            ['Common Movement', 'General → Specific', 'Specific → General'],
+            ['Conclusion Status', 'Guaranteed if valid & premises true', 'Supported, not guaranteed'],
+            ['Example', 'All birds have feathers; sparrow is a bird; ∴ sparrow has feathers', 'Many observed sparrows have feathers; ∴ sparrows generally have feathers'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 7.3: Validity, Invalidity & Soundness (Deductive Ladder)',
+      accent: 'violet',
+      content:
+        'Validity applies strictly to deductive arguments: an argument is valid if it is impossible for all its premises to be true while its conclusion is false. Soundness adds truth of premises on top of validity. A valid argument can have false premises—so validity does NOT automatically guarantee soundness.',
+      diagrams: [
+        {
+          kind: 'concentric-hierarchy',
+          title: 'Nested Relationship — Sound ⊂ Valid ⊂ Deductive Arguments',
+          subtitle: 'Every sound argument is automatically valid, but NOT every valid argument is sound.',
+          layers: [
+            {
+              label: 'Deductive Arguments',
+              detail: 'Intended to yield a necessary conclusion',
+              accent: 'blue',
+            },
+            {
+              label: 'Valid Arguments',
+              detail: 'Correct logical form (impossible: T premises → F conclusion)',
+              accent: 'violet',
+            },
+            {
+              label: 'Sound Arguments',
+              detail: 'Valid structure  +  ALL premises actually TRUE',
+              accent: 'emerald',
+            },
+          ],
+        },
+      ],
+      formulas: [
+        {
+          label: 'Valid Deductive Example',
+          formula: 'All dogs are animals  ·  All poodles are dogs  →  All poodles are animals',
+          example: 'Conclusion follows necessarily from the premises (and premises are true).',
+          result: 'VALID & SOUND',
+          category: 'VALIDITY',
+          accent: 'emerald',
+        },
+        {
+          label: 'Invalid Deductive Example (True Premises, Bad Form)',
+          formula: 'All cats are animals  ·  All dogs are animals  →  All dogs are cats',
+          example: 'Even though both premises are true, the conclusion does NOT logically follow (Undistributed Middle).',
+          result: 'INVALID (Unsound)',
+          category: 'INVALIDITY',
+          accent: 'rose',
+        },
+        {
+          label: 'Soundness Formula',
+          formula: 'Soundness  =  Validity (good form)  +  Actually True Premises',
+          example: 'All humans are mortal; Socrates is a human; ∴ Socrates is mortal → Valid + True Premises.',
+          result: 'Sound Argument',
+          category: 'CORE FORMULA',
+          accent: 'violet',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 7.4: Strength, Weakness & Cogency (Inductive Ladder)',
+      accent: 'teal',
+      content:
+        'Inductive arguments are never called “valid” or “sound”—they are evaluated by Strength (degree of probable support) and Cogency (strong + true premises). Cogency is the exact inductive counterpart of soundness.',
+      diagrams: [
+        {
+          kind: 'concentric-hierarchy',
+          title: 'Nested Relationship — Cogent ⊂ Strong ⊂ Inductive Arguments',
+          subtitle: 'Every cogent argument is strong with true premises; a strong argument with a false premise is uncogent.',
+          layers: [
+            {
+              label: 'Inductive Arguments',
+              detail: 'Intended to yield a probable conclusion',
+              accent: 'amber',
+            },
+            {
+              label: 'Strong Arguments',
+              detail: 'Premises give substantial probable support (e.g., 10,000-voter survey)',
+              accent: 'teal',
+            },
+            {
+              label: 'Cogent Arguments',
+              detail: 'Strong support  +  ALL premises actually TRUE',
+              accent: 'emerald',
+            },
+          ],
+        },
+      ],
+      tables: [
+        {
+          caption: 'Parallel Evaluation Standards — Deduction vs. Induction',
+          headers: ['Level', 'Deductive Reasoning', 'Inductive Reasoning'],
+          rows: [
+            ['Structural / Support Test', 'Validity (all-or-nothing)', 'Strength (matter of degree)'],
+            ['Failure Case', 'Invalid (bad form)', 'Weak (insufficient support, e.g., sample of 2 people)'],
+            ['Gold Standard', 'Soundness = Valid + True premises', 'Cogency = Strong + True premises'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Exam Memory Trick',
+          formula: 'Deduction → Validity → Soundness   |   Induction → Strength → Cogency',
+          example: 'Strong: representative survey of 10,000 voters.  Weak: only 2 people asked in an entire city.',
+          result: 'D–V–S  vs.  I–S–C',
+          category: 'MEMORY TRICK',
+          accent: 'amber',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 7.5: Five Types of Inductive Reasoning (UGC NET Favorites)',
+      accent: 'amber',
+      content:
+        'UGC NET frequently gives a short scenario and asks which subtype of inductive reasoning it illustrates. Master all five types below with their exact cue words.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: '5 Major Types of Inductive Reasoning',
+          root: 'Types of Inductive Reasoning',
+          branches: [
+            {
+              label: 'A. Generalisation',
+              subtitle: 'Sample → Whole group',
+              accent: 'blue',
+              items: [
+                'Several sampled students prefer digital learning → digital learning may be popular overall',
+              ],
+            },
+            {
+              label: 'B. Analogy',
+              subtitle: 'Similarity between two cases',
+              accent: 'violet',
+              items: [
+                'College A improved with digital libraries; similar College B may also improve',
+              ],
+            },
+            {
+              label: 'C. Causal Reasoning',
+              subtitle: 'Cause & effect inference',
+              accent: 'rose',
+              items: [
+                'Regular feedback coincides with better scores — test whether feedback contributes',
+                'Caution: Correlation ≠ Causation',
+              ],
+            },
+            {
+              label: 'D. Prediction',
+              subtitle: 'Past pattern → Future event',
+              accent: 'amber',
+              items: [
+                'Higher sales every festive season → predicts higher sales next festive season',
+              ],
+            },
+            {
+              label: 'E. Statistical Inference',
+              subtitle: 'Representative sample → Population',
+              accent: 'teal',
+              items: [
+                'Properly selected voter sample estimates preferences of all voters',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 7.6: Quick Revision Table & Unit VI Progress',
+      accent: 'rose',
+      content:
+        'Review this crisp 8-term sheet before attempting the Chapter 7 assessment.',
+      tables: [
+        {
+          caption: 'Chapter 7 Quick Revision — Essential Terms',
+          headers: ['Term', 'Exact Meaning'],
+          rows: [
+            ['Deduction', 'Conclusion intended to follow necessarily'],
+            ['Induction', 'Conclusion supported probabilistically'],
+            ['Validity', 'Deductive logical correctness'],
+            ['Invalidity', 'Conclusion does not follow necessarily'],
+            ['Soundness', 'Validity + true premises'],
+            ['Strength', 'Degree of inductive support'],
+            ['Weakness', 'Insufficient inductive support'],
+            ['Cogency', 'Strength + true premises'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Unit VI Progress Checklist — Completed Chapters: 1. Structure of Arguments  ·  2. Categorical Propositions (A, E, I, O)  ·  3. Mood and Figure of Syllogisms  ·  4. Formal and Informal Fallacies  ·  5. Uses of Language, Connotation & Denotation  ·  6. Classical Square of Opposition  ·  7. Deductive and Inductive Reasoning.',
+      ],
+    },
+    {
+      heading: 'Lesson 8.1: Part A — Analogies & 10 Common Relationship Types',
+      accent: 'blue',
+      content:
+        'An analogy is a comparison between two things based on a particular relationship or similarity. The double-colon symbol (::) means “is related to in the same way as.” For example, Doctor : Hospital :: Teacher : School means a doctor works in a hospital just as a teacher works in a school.',
+      formulas: [
+        {
+          label: 'Standard Analogy Notation',
+          formula: 'Doctor : Hospital   ::   Teacher : School',
+          example: '“:” means “is related to”   ·   “::” means “in the same way as”',
+          result: 'Profession : Workplace',
+          category: 'NOTATION',
+          accent: 'blue',
+        },
+      ],
+      tables: [
+        {
+          caption: '10 High-Yield Analogical Relationship Types (UGC NET)',
+          headers: ['Relationship Type', 'Example Pair', 'How They Relate'],
+          rows: [
+            ['Profession – Workplace', 'Doctor : Hospital', 'Place of work'],
+            ['Part – Whole', 'Wheel : Car', 'A wheel is part of a car'],
+            ['Object – Function', 'Pen : Writing', 'Function of an object'],
+            ['Cause – Effect', 'Rain : Flood', 'Possible causal relationship'],
+            ['Synonyms', 'Happy : Joyful', 'Similar meanings'],
+            ['Antonyms', 'Hot : Cold', 'Opposite meanings'],
+            ['Tool – User', 'Hammer : Carpenter', 'Tool used by a person'],
+            ['Material – Product', 'Wood : Furniture', 'Material used to make something'],
+            ['Animal – Young one', 'Cow : Calf', 'Young one of an animal'],
+            ['Country – Capital', 'India : New Delhi', 'Capital city'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 8.2: 3-Step Analogy Solver & Worked Practice Examples',
+      accent: 'emerald',
+      content:
+        'Never guess analogy options by loose word association. Always apply this reliable 3-step method: (1) identify the exact relationship in the first pair, (2) express it in one short bridge sentence, and (3) test which option fits the exact same sentence in the exact same order.',
+      formulas: [
+        {
+          label: 'Bridge Sentence Example',
+          formula: 'Bird : Nest   ::   Bee : ?',
+          example: 'Bridge: “A bird lives in a nest” → “A bee lives in a hive.”',
+          result: 'Answer: Hive',
+          category: '3-STEP METHOD',
+          accent: 'teal',
+        },
+        {
+          label: 'Worked Example 1 — Creator & Work',
+          formula: 'Book : Author   ::   Painting : ?',
+          example: 'An author creates a book → an artist creates a painting. (Options: Artist / Reader / Paper / Gallery)',
+          result: 'Answer: A. Artist',
+          category: 'SOLVED PYQ',
+          accent: 'blue',
+        },
+        {
+          label: 'Worked Example 2 — Organ & Function',
+          formula: 'Eye : Seeing   ::   Ear : ?',
+          example: 'The eye is used for seeing → the ear is used for hearing. (Options: Speaking / Hearing / Walking / Touching)',
+          result: 'Answer: B. Hearing',
+          category: 'SOLVED PYQ',
+          accent: 'emerald',
+        },
+        {
+          label: 'Worked Example 3 — Young One & Adult',
+          formula: 'Puppy : Dog   ::   Kitten : ?',
+          example: 'A puppy is a young dog → a kitten is a young cat. (Options: Cat / Cow / Goat / Horse)',
+          result: 'Answer: A. Cat',
+          category: 'SOLVED PYQ',
+          accent: 'violet',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 8.3: Part B — Venn Diagrams & 3 Basic Set Relationships',
+      accent: 'teal',
+      content:
+        'A Venn diagram is a graphical representation of relationships between sets or groups using circles or closed shapes. It visually reveals inclusion, exclusion, and partial overlap—making classification and syllogism questions fast and error-free.',
+      diagrams: [
+        {
+          kind: 'venn-relations-trio',
+          title: 'Three Basic Set Relationships (Visual Trio)',
+        },
+        {
+          kind: 'aeio-venn-grid',
+          title: 'Boolean Venn Diagrams for Standard A, E, I, O Statements',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Four Common Statements & Their Set Representations',
+          headers: ['Statement', 'Set Relationship', 'Quick Drawing Rule'],
+          rows: [
+            ['All A are B', 'A is completely inside B', 'Inclusion (nested circle)'],
+            ['No A are B', 'A and B are separate', 'Disjoint (no shared region)'],
+            ['Some A are B', 'A and B overlap', 'At least one common member (× in overlap)'],
+            ['Some A are not B', 'At least one A lies outside B', '× inside A-only region'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Important Exam Meaning: “Some” ALWAYS means AT LEAST ONE — it does not necessarily mean “many” or “most.”',
+      ],
+    },
+    {
+      heading: 'Lesson 8.4: Solving Syllogisms with Nested Venn Circles',
+      accent: 'violet',
+      content:
+        'To test a syllogism visually, draw only what the premises state—never add extra assumptions. Consider: Premise 1: All teachers are educated. Premise 2: All professors are teachers. Step 1: place Teachers inside Educated. Step 2: place Professors inside Teachers. Step 3: read off that Professors must necessarily lie inside Educated.',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Premise-to-Conclusion Check',
+          premises: ['All teachers are educated.', 'All professors are teachers.'],
+          conclusion: 'Therefore, all professors are educated. (VALID)',
+        },
+        {
+          kind: 'concentric-hierarchy',
+          title: 'Nested Venn Proof — Educated ⊃ Teachers ⊃ Professors',
+          subtitle: 'Because Professors sits completely inside Teachers, and Teachers sits inside Educated, Professors must be inside Educated.',
+          layers: [
+            {
+              label: 'Educated (P)',
+              detail: 'Outer circle — largest class',
+              accent: 'blue',
+            },
+            {
+              label: 'Teachers (M)',
+              detail: 'Middle circle — inside Educated',
+              accent: 'teal',
+            },
+            {
+              label: 'Professors (S)',
+              detail: 'Inner circle — forced inside Educated ✓',
+              accent: 'violet',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 8.5: Golden Rules for Venn Diagrams & Unit VI Progress',
+      accent: 'amber',
+      content:
+        'Avoid the classic UGC NET traps by following these six non-negotiable Venn diagram rules on every exam question.',
+      keyPoints: [
+        'Rule 1: Draw ONLY relationships supported by the premises.',
+        'Rule 2: Do NOT assume two groups overlap unless the statements establish it.',
+        'Rule 3: “All A are B” does NOT mean “All B are A.”',
+        'Rule 4: “Some A are B” does NOT mean “All A are B.”',
+        'Rule 5: A conclusion is valid ONLY if it follows in EVERY diagram consistent with the premises.',
+        'Rule 6: Under modern Boolean logic, do NOT assume a group exists just because it is named.',
+        'Unit VI Progress Checklist — Completed Chapters: 1. Structure of Arguments  ·  2. Categorical Propositions (A, E, I, O)  ·  3. Mood and Figure of Syllogisms  ·  4. Formal and Informal Fallacies  ·  5. Uses of Language, Connotation & Denotation  ·  6. Classical Square of Opposition  ·  7. Deductive and Inductive Reasoning  ·  8. Analogies and Venn Diagrams.',
+      ],
+    },
+    {
+      heading: 'Lesson 9.1: What is Pramana? & Overview of the 6 Major Pramanas',
+      accent: 'violet',
+      content:
+        'Indian Logic is a centerpiece of Unit VI in UGC NET Paper 1. The Sanskrit word Pramana means a valid means or source of knowledge. In the classic smoke-and-fire example: seeing smoke on a distant hill lets you conclude there is fire—here You are the Pramata (knower), Fire is the Prameya (object), and Inference/Anumana is the Pramana (means).',
+      tables: [
+        {
+          caption: 'The 4 Foundational Terms of Indian Epistemology',
+          headers: ['Sanskrit Term', 'English Meaning', 'Smoke–Fire Example'],
+          rows: [
+            ['Prama', 'Valid knowledge', 'Knowledge that the hill has fire'],
+            ['Pramata', 'The knower', 'You (the observer)'],
+            ['Prameya', 'The object of knowledge', 'Fire on the hill'],
+            ['Pramana', 'Valid means / source of knowledge', 'Inference (Anumana)'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'The Six Major Pramanas (Sources of Valid Knowledge)',
+          root: 'Six Pramanas (Indian Logic)',
+          branches: [
+            { label: '1. Pratyaksha', subtitle: 'Perception', accent: 'blue', items: ['Direct sensory or mental knowledge'] },
+            { label: '2. Anumana', subtitle: 'Inference', accent: 'violet', items: ['Reasoning from a sign / Vyapti'] },
+            { label: '3. Upamana', subtitle: 'Comparison', accent: 'teal', items: ['Knowledge through similarity'] },
+            { label: '4. Shabda', subtitle: 'Verbal Testimony', accent: 'emerald', items: ['Words of a trustworthy speaker (Apta)'] },
+            { label: '5. Arthapatti', subtitle: 'Postulation', accent: 'amber', items: ['Necessary explanatory presumption'] },
+            { label: '6. Anupalabdhi', subtitle: 'Non-apprehension', accent: 'rose', items: ['Knowledge of absence'] },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 9.2: Pratyaksha (Perception) — Laukika vs. Alaukika',
+      accent: 'blue',
+      content:
+        'Pratyaksha is knowledge obtained through direct perception—acquired through the senses or, in some accounts, through the mind (e.g., seeing a flower, hearing a bell, feeling sunlight warmth, smelling a rose). In Nyaya philosophy, perception splits into Ordinary (Laukika) and Extraordinary (Alaukika) forms.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Nyaya Classification of Pratyaksha (Perception)',
+          root: 'Pratyaksha (Direct Perception)',
+          branches: [
+            {
+              label: 'A. Laukika Pratyaksha',
+              subtitle: 'Ordinary sensory contact',
+              accent: 'blue',
+              items: [
+                'Direct contact between sense organ and object',
+                'Example: Seeing a tree with your eyes',
+              ],
+            },
+            {
+              label: 'B. Alaukika Pratyaksha',
+              subtitle: 'Extraordinary perception (3 forms)',
+              accent: 'violet',
+              items: [
+                '1. Samanyalakshana — perceiving universals / generality',
+                '2. Jñanalakshana — perception involving prior knowledge from another sense',
+                '3. Yogaja — extraordinary perception via yogic capacities',
+              ],
+            },
+          ],
+        },
+      ],
+      keyPoints: [
+        'Exam focus: Know the distinction between Laukika (ordinary) and Alaukika (extraordinary) perception and memorize all 3 extraordinary subtypes.',
+      ],
+    },
+    {
+      heading: 'Lesson 9.3: Anumana (Inference) & Five-Membered Nyaya Syllogism (P–H–U–U–N)',
+      accent: 'emerald',
+      content:
+        'Anumana is knowledge obtained through reasoning based on a sign or evidence (e.g., seeing smoke on a hill and inferring fire because wherever there is smoke, there is fire). Nyaya inference is famously structured into five steps called Avayavas.',
+      tables: [
+        {
+          caption: 'Key Technical Terms in Anumana (Hill & Fire Example)',
+          headers: ['Sanskrit Term', 'Meaning', 'Hill & Fire Example'],
+          rows: [
+            ['Paksha', 'Subject under consideration (minor term)', 'Hill'],
+            ['Sadhya', 'What is to be established (major term)', 'Fire'],
+            ['Hetu', 'Reason or sign (middle term)', 'Smoke'],
+            ['Vyapti', 'Invariable relation / concomitance', 'Wherever there is smoke, there is fire'],
+            ['Drishtanta', 'Example illustrating the relation', 'Kitchen'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Five-Membered Nyaya Syllogism (Avayavas · P–H–U–U–N)',
+          premises: [
+            '1. Pratijna (Proposition): The hill has fire.',
+            '2. Hetu (Reason): Because it has smoke.',
+            '3. Udaharana (Example): Wherever there is smoke, there is fire, as in a kitchen.',
+            '4. Upanaya (Application): The hill has smoke of that kind.',
+          ],
+          conclusion: '5. Nigamana (Conclusion): Therefore, the hill has fire.',
+        },
+      ],
+      formulas: [
+        {
+          label: 'Memory Trick — 5 Nyaya Steps',
+          formula: 'P – H – U – U – N',
+          example: 'Pratijna → Hetu → Udaharana → Upanaya → Nigamana',
+          result: 'Mandatory Exam Sequence',
+          category: 'NYAYA SYLLOGISM',
+          accent: 'emerald',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 9.4: Types of Anumana (Purpose & Nature)',
+      accent: 'teal',
+      content:
+        'Nyaya classifies inference along two dimensions: according to who it is for (Svarthanumana vs. Pararthanumana), and according to the causal/general relation observed (Purvavat, Sheshavat, and Samanyatodrishta).',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Classifications of Anumana (Inference)',
+          root: 'Types of Anumana',
+          branches: [
+            {
+              label: 'By Purpose',
+              subtitle: 'Self vs. Others',
+              accent: 'blue',
+              items: [
+                'Svarthanumana — inference for oneself (seeing smoke & knowing fire)',
+                'Pararthanumana — 5-step proof presented to convince another person',
+              ],
+            },
+            {
+              label: 'By Nature of Relation',
+              subtitle: 'Cause · Effect · General',
+              accent: 'teal',
+              items: [
+                'Purvavat (Cause → Effect): dark clouds → predicting rain',
+                'Sheshavat (Effect → Cause): flooded area → inferring heavy rain',
+                'Samanyatodrishta (General concomitance): inferring sun’s movement from changing positions',
+              ],
+            },
+          ],
+        },
+      ],
+      formulas: [
+        {
+          label: 'Exam Tip — Purvavat vs. Sheshavat',
+          formula: 'Purvavat = Cause → Effect   |   Sheshavat = Effect → Cause',
+          example: 'Dark clouds → rain (Purvavat).  Wet/flooded road → prior rain (Sheshavat).',
+          result: 'Direction of causal clue',
+          category: 'EXAM TIP',
+          accent: 'amber',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 9.5: Upamana, Shabda, Arthapatti & Anupalabdhi',
+      accent: 'amber',
+      content:
+        'Learn the exact exam trigger words and classic textbook examples for the remaining four Pramanas. UGC NET regularly lifts the Gavaya, Devadatta, and empty-table illustrations verbatim.',
+      formulas: [
+        {
+          label: '3. Upamana — Comparison',
+          formula: 'Keyword: SIMILARITY AND COMPARISON',
+          example: 'Told “a gavaya resembles a cow,” you later spot an unfamiliar cow-like animal in the forest and recognize it as a gavaya.',
+          result: 'Knowledge via resemblance',
+          category: 'PRAMANA 3',
+          accent: 'teal',
+        },
+        {
+          label: '4. Shabda — Verbal Testimony',
+          formula: 'Keyword: RELIABLE TESTIMONY (Apta)',
+          example: 'Two forms: Vaidika (from the Vedas) and Laukika (trustworthy worldly experts/teachers).',
+          result: 'Words of a competent speaker',
+          category: 'PRAMANA 4',
+          accent: 'emerald',
+        },
+        {
+          label: '5. Arthapatti — Postulation / Presumption',
+          formula: 'Keyword: POSTULATION OR PRESUMPTION',
+          example: 'Devadatta does not eat during the day, yet gains weight → postulate that he must be eating at night.',
+          result: 'Reconciles conflicting facts',
+          category: 'PRAMANA 5',
+          accent: 'amber',
+        },
+        {
+          label: '6. Anupalabdhi — Non-apprehension',
+          formula: 'Keyword: KNOWLEDGE OF ABSENCE',
+          example: 'Looking at a clearly visible empty table and immediately knowing there is no book on it.',
+          result: 'Accepted by Bhatta Mimamsa & Advaita',
+          category: 'PRAMANA 6',
+          accent: 'rose',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 9.6: Which Schools Accept How Many Pramanas? (1 → 6 Chart & Table)',
+      accent: 'rose',
+      content:
+        'This count sequence is one of the highest-frequency matching questions in UGC NET Paper 1. Note that Buddhist epistemological traditions and some schools have internal variations, so focus on the standard introductory UGC NET mapping below.',
+      diagrams: [
+        {
+          kind: 'bar-chart',
+          title: 'Number of Pramanas Accepted by Indian Philosophical Schools',
+          subtitle: 'Memorize the 1 → 2 → 3 → 4 → 5 → 6 ladder!',
+          unit: ' Pramanas',
+          bars: [
+            { label: 'Charvaka', value: 1, color: 'rose' },
+            { label: 'Buddhist / Vaisheshika', value: 2, color: 'amber' },
+            { label: 'Samkhya / Yoga', value: 3, color: 'teal' },
+            { label: 'Nyaya', value: 4, color: 'blue' },
+            { label: 'Prabhakara Mimamsa', value: 5, color: 'violet' },
+            { label: 'Bhatta Mimamsa / Advaita Vedanta', value: 6, color: 'emerald' },
+          ],
+        },
+      ],
+      tables: [
+        {
+          caption: 'Master Table — Philosophical Schools & Accepted Pramanas',
+          headers: ['Philosophical School', 'Count', 'Pramanas Accepted'],
+          rows: [
+            ['Charvaka', '1', 'Pratyaksha'],
+            ['Buddhist traditions', '2', 'Pratyaksha, Anumana'],
+            ['Vaisheshika', '2', 'Pratyaksha, Anumana'],
+            ['Samkhya', '3', 'Pratyaksha, Anumana, Shabda'],
+            ['Yoga', '3', 'Pratyaksha, Anumana, Agama / Shabda'],
+            ['Nyaya', '4', 'Pratyaksha, Anumana, Upamana, Shabda'],
+            ['Prabhakara Mimamsa', '5', 'Above four + Arthapatti'],
+            ['Bhatta Mimamsa', '6', 'All six (+ Anupalabdhi)'],
+            ['Advaita Vedanta', '6', 'All six (+ Anupalabdhi)'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 9.7: Comparison of All 6 Pramanas & Quick Revision',
+      accent: 'emerald',
+      content:
+        'Keep these six keywords locked in before tackling the 12-question Chapter 9 assessment.',
+      tables: [
+        {
+          caption: 'Quick Comparison — All Six Pramanas',
+          headers: ['Pramana', 'Meaning', 'Action Keyword', 'Easy Example'],
+          rows: [
+            ['Pratyaksha', 'Perception', 'Seeing / perceiving', 'Seeing a flower'],
+            ['Anumana', 'Inference', 'Inferring', 'Inferring fire from smoke'],
+            ['Upamana', 'Comparison', 'Comparing', 'Identifying gavaya through similarity'],
+            ['Shabda', 'Testimony', 'Listening to reliable testimony', 'Learning from a reliable teacher'],
+            ['Arthapatti', 'Postulation', 'Postulating', 'Inferring Devadatta eats at night'],
+            ['Anupalabdhi', 'Non-apprehension', 'Knowing absence', 'Knowing a book is absent from an empty table'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      keyPoints: [
+        'Unit VI Progress Checklist — Completed Chapters: 1. Structure of Arguments  ·  2. Categorical Propositions (A, E, I, O)  ·  3. Mood and Figure of Syllogisms  ·  4. Formal and Informal Fallacies  ·  5. Uses of Language, Connotation & Denotation  ·  6. Classical Square of Opposition  ·  7. Deductive and Inductive Reasoning  ·  8. Analogies and Venn Diagrams  ·  9. Indian Logic — Pramanas.',
+      ],
+    },
+    {
+      heading: 'Lesson 10.1: Part A — Vyapti (Invariable Concomitance)',
+      accent: 'blue',
+      content:
+        'This chapter completes the core Indian Logic portion of Unit VI. Two concepts are essential: Vyapti (the invariable or universal relationship between reason and what is inferred) and Hetvabhasa (a defective or fallacious reason that appears valid). In Nyaya logic, Vyapti links Hetu (reason/evidence) to Sadhya (what is to be established).',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'Vyapti in Action — Classic Smoke & Fire Inference',
+          premises: [
+            'Vyapti (Universal Rule): Wherever there is smoke, there is fire.',
+            'Observation: There is smoke on the hill.',
+          ],
+          conclusion: 'Therefore, there is fire on the hill.',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Anatomy of Vyapti (Hill & Fire Example)',
+          headers: ['Element', 'Role', 'Example'],
+          rows: [
+            ['Paksha', 'Subject under consideration', 'Hill'],
+            ['Sadhya', 'What is to be established', 'Fire'],
+            ['Hetu', 'Reason or sign', 'Smoke'],
+            ['Vyapti', 'Universal concomitance (Hetu → Sadhya)', 'Wherever there is smoke, there is fire'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 10.2: Types of Vyapti — Anvaya vs. Vyatireka',
+      accent: 'emerald',
+      content:
+        'Vyapti is verified through two complementary logical relations: positive concomitance (both present together) and negative concomitance (both absent together).',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Two Forms of Vyapti (Positive vs. Negative Concomitance)',
+          root: 'Types of Vyapti',
+          branches: [
+            {
+              label: 'A. Anvaya Vyapti',
+              subtitle: 'Positive concomitance',
+              accent: 'emerald',
+              items: [
+                'Presence of Hetu → Presence of Sadhya',
+                'Rule: Wherever there is smoke, there is fire',
+                'Example: A kitchen has both smoke and fire',
+              ],
+            },
+            {
+              label: 'B. Vyatireka Vyapti',
+              subtitle: 'Negative concomitance',
+              accent: 'rose',
+              items: [
+                'Absence of Sadhya → Absence of Hetu',
+                'Rule: Wherever there is no fire, there is no smoke',
+                'Example: A lake without fire has no smoke',
+              ],
+            },
+          ],
+        },
+      ],
+      formulas: [
+        {
+          label: 'Easy Memory Trick — Anvaya vs. Vyatireka',
+          formula: 'Anvaya = Positive (Presence → Presence)   |   Vyatireka = Negative (Absence → Absence)',
+          example: 'Kitchen (smoke + fire) = Anvaya.  Lake (no fire, no smoke) = Vyatireka.',
+          result: 'A = Affirmative · V = Void/Absent',
+          category: 'MEMORY TRICK',
+          accent: 'emerald',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 10.3: Part B — Hetvabhasa Overview (5 Fallacies of Inference)',
+      accent: 'rose',
+      content:
+        'The Sanskrit term Hetvabhasa means an apparent or fallacious reason—a reason that appears to support a conclusion yet fails to establish it. (For example: “All birds can fly; a penguin is a bird; therefore, a penguin can fly” fails because the universal premise is false.) Nyaya logic traditionally classifies five major types of Hetvabhasa.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Five Major Types of Hetvabhasa (Memory Code: S–V–S–A–B)',
+          root: 'Hetvabhasa (Fallacious Reason)',
+          branches: [
+            { label: '1. Savyabhichara', subtitle: 'Irregular / inconclusive', accent: 'amber', items: ['Reason present with & without Sadhya'] },
+            { label: '2. Viruddha', subtitle: 'Contradictory', accent: 'rose', items: ['Reason proves the opposite'] },
+            { label: '3. Satpratipaksha', subtitle: 'Counterbalanced', accent: 'violet', items: ['Opposing valid reason challenges it'] },
+            { label: '4. Asiddha', subtitle: 'Unestablished', accent: 'blue', items: ['Subject, reason, or pervasion unproven'] },
+            { label: '5. Badhita', subtitle: 'Contradicted', accent: 'teal', items: ['Disproved by stronger knowledge / perception'] },
+          ],
+        },
+      ],
+      formulas: [
+        {
+          label: 'Memory Code — 5 Hetvabhasas',
+          formula: 'S – V – S – A – B',
+          example: 'Savyabhichara (Irregular) · Viruddha (Opposite) · Satpratipaksha (Counterargument) · Asiddha (Not established) · Badhita (Already contradicted)',
+          result: 'All 5 Fallacies of the Hetu',
+          category: 'MEMORY TRICK',
+          accent: 'rose',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 10.4: Deep Dive — Savyabhichara, Viruddha & Satpratipaksha',
+      accent: 'amber',
+      content:
+        'Study the exact textbook examples and subtypes for the first three Hetvabhasas. UGC NET frequently tests both the main fallacy definitions and the three varieties of Savyabhichara.',
+      formulas: [
+        {
+          label: '1. Savyabhichara — Irregular Reason',
+          formula: '“The hill has fire because it is knowable.”',
+          example: 'Everything—including water and fireless objects—is knowable, so being knowable is inconclusive.',
+          result: 'Irregular / Inconclusive',
+          category: 'HETVABHASA 1',
+          accent: 'amber',
+        },
+        {
+          label: '2. Viruddha — Contradictory Reason',
+          formula: '“Sound is eternal because it is produced.”',
+          example: 'Being produced is actually associated with non-eternality—so the reason proves the OPPOSITE conclusion.',
+          result: 'Contradictory / Opposite',
+          category: 'HETVABHASA 2',
+          accent: 'rose',
+        },
+        {
+          label: '3. Satpratipaksha — Counterbalanced Reason',
+          formula: '“Sound is eternal (audible)”  vs.  “Sound is non-eternal (produced).”',
+          example: 'An opposing inference counterbalances and challenges the first reason.',
+          result: 'Counterbalanced Inference',
+          category: 'HETVABHASA 3',
+          accent: 'violet',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Three Varieties of Savyabhichara (Irregular Middle)',
+          headers: ['Variety', 'What Goes Wrong'],
+          rows: [
+            ['Sadharana', 'Reason is too widely distributed (present in both Sadhya & non-Sadhya)'],
+            ['Asadharana', 'Reason is too narrow—restricted solely to the subject (Paksha)'],
+            ['Anupasamhari', 'Reason is all-inclusive, preventing any useful comparison/example'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 10.5: Deep Dive — Asiddha & Badhita (with 3 Asiddha Subtypes)',
+      accent: 'violet',
+      content:
+        'Master the final two Hetvabhasas—Asiddha (an unestablished reason/subject) and Badhita (a conclusion already disproved by a stronger Pramana such as direct perception).',
+      formulas: [
+        {
+          label: '4. Asiddha — Unestablished Reason',
+          formula: '“The sky-lotus is fragrant because it is a lotus.”',
+          example: 'A sky-lotus does not exist as an actual object, so the subject itself is unestablished.',
+          result: 'Unestablished Reason',
+          category: 'HETVABHASA 4',
+          accent: 'blue',
+        },
+        {
+          label: '5. Badhita — Contradicted Inference',
+          formula: '“Fire is cold because it is a substance.”',
+          example: 'Direct perception (Pratyaksha) immediately proves ordinary fire is hot, contradicting the conclusion.',
+          result: 'Contradicted by Stronger Knowledge',
+          category: 'HETVABHASA 5',
+          accent: 'teal',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Three Forms of Asiddha (Unestablished Reason)',
+          headers: ['Form of Asiddha', 'Exact Defect'],
+          rows: [
+            ['Ashrayasiddha', 'The subject (Paksha/locus) itself is unreal or unestablished (e.g., sky-lotus)'],
+            ['Svarupasiddha', 'The reason (Hetu) is not established as present in the subject'],
+            ['Vyapyatvasiddha', 'The required universal pervasion (Vyapti) is not established'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 10.6: Master Comparison, Matching Table & Complete Unit VI Checklist',
+      accent: 'teal',
+      content:
+        'Review both quick-recall tables below before attempting the 12-question Chapter 10 assessment. Completing Chapter 10 finishes all 10 structured lessons of Unit VI – Logical Reasoning!',
+      tables: [
+        {
+          caption: 'Comparison of the Five Hetvabhasas',
+          headers: ['Hetvabhasa', 'Meaning', 'Key Identification'],
+          rows: [
+            ['Savyabhichara', 'Irregular', 'Reason does not establish conclusion'],
+            ['Viruddha', 'Contradictory', 'Reason proves the opposite'],
+            ['Satpratipaksha', 'Counterbalanced', 'Opposing reason challenges it'],
+            ['Asiddha', 'Unestablished', 'Reason or subject is not established'],
+            ['Badhita', 'Contradicted', 'Stronger knowledge disproves conclusion'],
+          ],
+          highlightCol: 1,
+        },
+        {
+          caption: 'Important UGC NET Matching Table — Vyapti & Hetvabhasas',
+          headers: ['Description', 'Correct Concept'],
+          rows: [
+            ['Smoke–fire relationship', 'Vyapti'],
+            ['Positive concomitance', 'Anvaya'],
+            ['Negative concomitance', 'Vyatireka'],
+            ['Inconsistent reason', 'Savyabhichara'],
+            ['Reason proving opposite', 'Viruddha'],
+            ['Counterbalanced reason', 'Satpratipaksha'],
+            ['Unestablished reason', 'Asiddha'],
+            ['Contradicted by perception', 'Badhita'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'UNIT VI – LOGICAL REASONING COMPLETE (10/10 Lessons): 1. Structure of arguments · 2. Categorical propositions · 3. Mood & figure of syllogisms · 4. Formal & informal fallacies · 5. Uses of language & meaning · 6. Classical Square of Opposition · 7. Deductive & inductive reasoning · 8. Analogies & Venn diagrams · 9. Indian Logic — Pramanas · 10. Vyapti & Hetvabhasas.',
+      ],
+    },
+    {
+      heading: 'Lesson 11.1: What is Anumāna? & Five Elements of Inference',
+      accent: 'blue',
+      content:
+        'Anumāna means knowledge obtained through inference—knowing something not directly perceived by using a previously understood relationship between two things. When you see smoke on a distant hill and know that smoke is invariably linked with fire, you infer fire on the hill: Smoke is perceived, the Vyāpti (smoke–fire relation) is remembered, and Fire is inferred.',
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: 'How Anumāna Works — Smoke to Fire',
+          premises: [
+            'Perceived Sign (Hetu): Smoke is visible on the distant hill.',
+            'Known Relation (Vyāpti): Smoke is invariably associated with fire.',
+          ],
+          conclusion: 'Inferred Knowledge (Sadhya): There is fire on the hill.',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Five Essential Elements of Inference ("The hill has fire because it has smoke")',
+          headers: ['Term', 'Meaning', 'Example'],
+          rows: [
+            ['Paksha', 'Subject about which we infer', 'Hill'],
+            ['Sadhya', 'Property to be established', 'Fire'],
+            ['Hetu', 'Reason or evidence', 'Smoke'],
+            ['Sapaksha', 'Similar cases where Sadhya exists', 'Kitchen with fire'],
+            ['Vipaksha', 'Dissimilar cases where Sadhya is absent', 'A place without fire (e.g., lake)'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 11.2: Paksha, Sapaksha & Vipaksha Compared',
+      accent: 'emerald',
+      content:
+        'Sapaksha and Vipaksha act as positive and negative test cases to verify whether a Hetu (reason) is genuinely reliable when investigating the Paksha (subject).',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Comparing Paksha, Sapaksha & Vipaksha',
+          root: 'Testing a Valid Inference',
+          branches: [
+            {
+              label: 'Paksha',
+              subtitle: 'Subject under investigation',
+              accent: 'blue',
+              items: [
+                'Hill: we observe smoke and investigate whether fire is present',
+                'Particular subject being examined',
+              ],
+            },
+            {
+              label: 'Sapaksha',
+              subtitle: 'Positive example',
+              accent: 'emerald',
+              items: [
+                'Kitchen: fire is present AND smoke is present',
+                'Cases where the property to be proved (Sadhya) exists',
+              ],
+            },
+            {
+              label: 'Vipaksha',
+              subtitle: 'Negative example',
+              accent: 'rose',
+              items: [
+                'Fireless place: fire is absent AND smoke is absent',
+                'Cases where the property to be proved (Sadhya) is absent',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 11.3: Five Characteristics of a Valid Hetu (P–S–V–A–A)',
+      accent: 'violet',
+      content:
+        'To support a valid inference, a Hetu (reason) must satisfy strict conditions. While some classical Nyaya texts present a three-characteristic version, teaching texts and later accounts commonly use the five-characteristic formulation below.',
+      tables: [
+        {
+          caption: 'The Five Characteristics of a Valid Hetu (Sadhetu)',
+          headers: ['Code', 'Sanskrit Term', 'Meaning'],
+          rows: [
+            ['P', 'Pakshadharmata', 'Hetu must be present in Paksha'],
+            ['S', 'Sapakshasattva', 'Hetu must be present in Sapaksha'],
+            ['V', 'Vipaksha-asattva', 'Hetu must be absent in Vipaksha'],
+            ['A', 'Abadhitatva', 'Hetu must NOT be contradicted by stronger knowledge'],
+            ['A', 'Asatpratipakshitatva', 'Hetu must NOT be counterbalanced by an equally strong opposing reason'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      formulas: [
+        {
+          label: 'Memory Trick — 5 Conditions of a Valid Hetu',
+          formula: 'P – S – V – A – A',
+          example: 'P: Present in Paksha · S: Present in Sapaksha · V: Absent in Vipaksha · A: Not contradicted · A: No counter-reason',
+          result: 'Follow textbook count if specified (3 vs. 5)',
+          category: 'MEMORY TRICK',
+          accent: 'violet',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 11.4: Three Types of Inference Based on Vyāpti',
+      accent: 'teal',
+      content:
+        'Do not confuse the Vyāpti-based classification (Anvayi, Vyatireki, Anvaya-Vyatireki) with the causal/observational classification studied in Chapter 9 (Purvavat, Sheshavat, Samanyatodrishta). They group inferences by two completely different criteria.',
+      tables: [
+        {
+          caption: 'Three Types of Inference Based on Vyāpti (Concomitance)',
+          headers: ['Type', 'Explanation', 'Example'],
+          rows: [
+            ['Anvayi', 'Based on positive concomitance only', 'Wherever there is smoke, there is fire.'],
+            ['Vyatireki', 'Based on negative concomitance only', 'Where there is no fire, there is no smoke.'],
+            ['Anvaya-Vyatireki', 'Based on BOTH positive and negative concomitance', 'Smoke and fire verified via both presence and absence.'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+      keyPoints: [
+        'Keep the two triads separate: (1) Vyāpti-based = Anvayi, Vyatireki, Anvaya-Vyatireki; (2) Causal/nature-based = Purvavat (cause → effect), Sheshavat (effect → cause), Samanyatodrishta (general observation).',
+      ],
+    },
+    {
+      heading: 'Lesson 11.5: Panchāvayava (5-Membered Syllogism) & Svarthānumāna vs. Parārthānumāna',
+      accent: 'amber',
+      content:
+        'Formal Nyaya inference presented to others follows the five-membered Panchāvayava structure (P–H–U–U–N). Internally reasoning for yourself is Svarthānumāna, whereas laying out these five steps to convince someone else is Parārthānumāna.',
+      tables: [
+        {
+          caption: 'Five-Membered Nyaya Syllogism — Panchāvayava (P–H–U–U–N)',
+          headers: ['Step', 'Sanskrit Term', 'Role', 'Hill & Fire Statement'],
+          rows: [
+            ['1', 'Pratijna', 'Claim / Proposition', 'The hill has fire.'],
+            ['2', 'Hetu', 'Reason', 'Because it has smoke.'],
+            ['3', 'Udaharana', 'Example (with Vyāpti)', 'Wherever there is smoke, there is fire, as in a kitchen.'],
+            ['4', 'Upanaya', 'Application', 'The hill has smoke of that kind.'],
+            ['5', 'Nigamana', 'Conclusion', 'Therefore, the hill has fire.'],
+          ],
+          highlightCol: 1,
+        },
+        {
+          caption: 'Svarthānumāna vs. Parārthānumāna',
+          headers: ['Type', 'Meaning', 'Explanation & Example'],
+          rows: [
+            ['Svarthānumāna', 'Inference for oneself', 'You see smoke and internally conclude there is fire.'],
+            ['Parārthānumāna', 'Inference for others', 'You explain all five Panchāvayava steps to convince another person.'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 11.6: Chapter 11 Exam-Focused Revision Table',
+      accent: 'emerald',
+      content:
+        'Scan this 11-term quick-recall table right before attempting the 12-question Chapter 11 assessment.',
+      tables: [
+        {
+          caption: 'UGC NET Quick Recall — Anumāna Deep Dive (11 Key Terms)',
+          headers: ['Concept', 'Key Point'],
+          rows: [
+            ['Paksha', 'Subject of inference'],
+            ['Sadhya', 'Property to be proved'],
+            ['Hetu', 'Reason / sign'],
+            ['Sapaksha', 'Positive instance'],
+            ['Vipaksha', 'Negative instance'],
+            ['Vyapti', 'Invariable relationship'],
+            ['Anvayi', 'Positive concomitance'],
+            ['Vyatireki', 'Negative concomitance'],
+            ['Panchāvayava', 'Five-membered inference (P–H–U–U–N)'],
+            ['Svarthānumāna', 'Inference for oneself'],
+            ['Parārthānumāna', 'Inference for others'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+      keyPoints: [
+        'Unit VI Progress Checklist — Completed Chapters (11 Lessons): 1. Structure of arguments · 2. Categorical propositions · 3. Mood & figure · 4. Fallacies · 5. Uses of language · 6. Square of Opposition · 7. Deductive & inductive reasoning · 8. Analogies & Venn diagrams · 9. Pramanas · 10. Vyapti & Hetvabhasas · 11. Anumāna in Greater Depth.',
+      ],
+    },
+    {
+      heading: 'Lesson 12.1: What is a Venn Diagram? & 4 Basic Set Relationships',
+      accent: 'blue',
+      content:
+        'A Venn diagram—developed by English logician and philosopher John Venn—uses circles to represent sets or categories and visually show whether they are completely included, partially overlapping, disjoint (separate), or identical. For example, Students and Teachers may overlap (people who are both), while Squares and Circles are disjoint.',
+      diagrams: [
+        {
+          kind: 'venn-relations-trio',
+          title: 'Basic Set Relationships (Inclusion, Overlap & Disjoint)',
+        },
+      ],
+      tables: [
+        {
+          caption: 'All Four Basic Relationships Between Sets',
+          headers: ['Relationship', 'Meaning', 'Example'],
+          rows: [
+            ['Disjoint Sets', 'No common members (No A is B)', 'Squares and Circles'],
+            ['Subset (Complete Inclusion)', 'One set entirely inside another (All A are B)', 'All roses are flowers'],
+            ['Partial Overlap', 'Share some members (Some A are B)', 'Some students are athletes'],
+            ['Identical Sets', 'Both sets contain the exact same members', 'Squares ≡ equal-sided right-angled quadrilaterals'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 12.2: A, E, I, O Categorical Propositions (Shading vs. X Rules)',
+      accent: 'emerald',
+      content:
+        'In Boolean Venn diagrams for categorical logic, shading ALWAYS means an empty region (zero members exist there), and an X mark ALWAYS means at least one member exists there. Memorize all four standard diagrams below.',
+      diagrams: [
+        {
+          kind: 'aeio-venn-grid',
+          title: 'Standard Venn Diagrams for A, E, I, and O Propositions',
+        },
+      ],
+      formulas: [
+        {
+          label: 'Quick Memory Trick — Shading vs. X',
+          formula: 'Shading = EMPTY region (0 members)   |   X = EXISTS (≥ 1 member)',
+          example: 'A: Shade S outside P · E: Shade intersection · I: X in intersection · O: X in S outside P',
+          result: 'Memorize all 4 symbols',
+          category: 'CORE RULE',
+          accent: 'emerald',
+        },
+      ],
+      tables: [
+        {
+          caption: 'Four Categorical Propositions & Venn Diagram Markings',
+          headers: ['Type', 'Standard Form', 'Meaning', 'Venn Marking'],
+          rows: [
+            ['A', 'All S are P', 'Universal affirmative', 'Shade S-only region (outside P)'],
+            ['E', 'No S are P', 'Universal negative', 'Shade the intersection (S ∩ P)'],
+            ['I', 'Some S are P', 'Particular affirmative', 'Place X in the intersection (S ∩ P)'],
+            ['O', 'Some S are not P', 'Particular negative', 'Place X in S-only region (outside P)'],
+          ],
+          highlightCol: 3,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 12.3: Simple Venn Diagrams (Two-Category Validity)',
+      accent: 'teal',
+      content:
+        'Simple Venn diagrams use two circles (or nested inclusion) to test direct two-statement inferences. A conclusion is valid ONLY if it MUST be true in every diagram arrangement consistent with the premises.',
+      diagrams: [
+        {
+          kind: 'concentric-hierarchy',
+          title: 'Simple Inclusion Check — Educated ⊃ Teachers ⊃ Professors',
+          subtitle: 'All teachers are educated + All professors are teachers → All professors are educated (VALID).',
+          layers: [
+            { label: 'Educated', detail: 'Outer class (does NOT force all educated to be professors)', accent: 'blue' },
+            { label: 'Teachers', detail: 'Inside Educated', accent: 'teal' },
+            { label: 'Professors', detail: 'Inside Teachers → necessarily inside Educated ✓', accent: 'emerald' },
+          ],
+        },
+      ],
+      keyPoints: [
+        'Conclusion 1 (“All professors are educated”): VALID — guaranteed by the premise diagram.',
+        'Conclusion 2 (“All educated people are professors”): INVALID — the diagram does not force the outer circle to shrink inside the inner circle.',
+      ],
+    },
+    {
+      heading: 'Lesson 12.4: Multiple Venn Diagrams — Three-Circle 8-Region Method',
+      accent: 'violet',
+      content:
+        'When an argument contains three categories (e.g., Students S, Teachers T, Researchers R), draw three overlapping circles. Together with the outside area, they create exactly 2³ = 8 distinct regions.',
+      diagrams: [
+        {
+          kind: 'venn-three-circle',
+          title: 'Three-Circle Venn Diagram — All 8 Distinct Regions',
+          labels: ['Students (S)', 'Teachers (T)', 'Researchers (R)'],
+        },
+      ],
+      tables: [
+        {
+          caption: 'Meaning of Each of the 8 Regions in a Three-Circle Venn Diagram',
+          headers: ['#', 'Region', 'Meaning'],
+          rows: [
+            ['1', 'S only', 'Students who are neither teachers nor researchers'],
+            ['2', 'T only', 'Teachers who are neither students nor researchers'],
+            ['3', 'R only', 'Researchers who are neither students nor teachers'],
+            ['4', 'S ∩ T only', 'Students and teachers, but NOT researchers'],
+            ['5', 'T ∩ R only', 'Teachers and researchers, but NOT students'],
+            ['6', 'S ∩ R only', 'Students and researchers, but NOT teachers'],
+            ['7', 'S ∩ T ∩ R', 'Members of ALL three categories'],
+            ['8', 'Outside all circles', 'People belonging to NONE of the three categories'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 12.5: 5-Step Validity Method & Rules (Including Boundary X & Existential Import)',
+      accent: 'amber',
+      content:
+        'Always draw the PREMISES first—never bend a diagram to make a desired conclusion look true. Draw universal statements (shading) BEFORE particular statements (X marks) so you see which sub-regions are already eliminated.',
+      keyPoints: [
+        'Step 1: Identify all categories appearing in the statements and conclusions.',
+        'Step 2: Draw the required circles (2 circles for 2 terms, 3 circles for 3 terms).',
+        'Step 3: Represent UNIVERSAL statements FIRST using shading.',
+        'Step 4: Represent PARTICULAR statements using X marks.',
+        'Step 5: Check whether the conclusion is NECESSARILY forced by the completed diagram.',
+        'Existential Import Rule (Modern Boolean Logic): Universal statements (“All A are B”) do NOT assume A exists—so “Some A are not C” does not automatically follow from “All A are B; No B are C.”',
+        'Boundary X Rule: If an X sits on a dividing boundary between two regions, its exact side is undetermined. Separate X marks from different statements may refer to DIFFERENT individuals.',
+      ],
+      tables: [
+        {
+          caption: 'Quick Symbol Reference Table for Venn Diagrams',
+          headers: ['Rule / Statement', 'Exact Diagram Action'],
+          rows: [
+            ['All A are B', 'Shade the A-only region'],
+            ['No A are B', 'Shade the intersection'],
+            ['Some A are B', 'Put X in the intersection'],
+            ['Some A are not B', 'Put X in A-only region'],
+            ['Shaded region', 'Zero members exist there'],
+            ['X in a region', 'At least one member exists there'],
+            ['X on a boundary', 'Exact location undetermined between the two regions'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 12.6: Worked & Advanced Solved Syllogism Questions',
+      accent: 'rose',
+      content:
+        'Trace all five classic exam-style Venn diagram problems below. Notice how modern Boolean existential import and boundary-X uncertainty decide tricky options.',
+      formulas: [
+        {
+          label: 'Example 1 — Doctors / Educated / Researchers',
+          formula: 'All doctors are educated  ·  Some educated are researchers',
+          example: 'C1: Some doctors are researchers (X could lie outside Doctors → FAILS).  C2: Some researchers are educated (direct conversion → FOLLOWS).',
+          result: 'Only Conclusion 2 follows',
+          category: 'SOLVED PYQ',
+          accent: 'blue',
+        },
+        {
+          label: 'Example 2 — Universal Exclusion + Existential Import',
+          formula: 'All A are B  ·  No B are C',
+          example: 'C1: No A are C (A inside B, B disjoint from C → FOLLOWS).  C2: Some A are not C (fails in modern Boolean logic because A is not guaranteed to exist).',
+          result: 'Only Conclusion 1 follows',
+          category: 'BOOLEAN TRAP',
+          accent: 'rose',
+        },
+        {
+          label: 'Advanced Q1 — Pens / Stationery / Expensive',
+          formula: 'All pens are stationery  ·  Some stationery are expensive',
+          example: 'C1: Some pens are expensive (overlap may stay outside pens → FAILS).  C2: Some expensive things are stationery (FOLLOWS).',
+          result: 'Only Conclusion 2 follows',
+          category: 'SOLVED PYQ',
+          accent: 'teal',
+        },
+        {
+          label: 'Advanced Q2 — No A are B · All C are A',
+          formula: 'No A are B  ·  All C are A',
+          example: 'C1: No C are B (C is trapped inside A, away from B → FOLLOWS).  C2: Some C are not B (C existence not guaranteed under Boolean logic).',
+          result: 'Only Conclusion 1 follows',
+          category: 'BOOLEAN TRAP',
+          accent: 'amber',
+        },
+        {
+          label: 'Advanced Q3 — Some A are B · All B are C',
+          formula: 'Some A are B  ·  All B are C',
+          example: 'The X in A∩B is forced inside C (so Some A are C ✓) AND those same B members belong to C (so Some C are B ✓).',
+          result: 'BOTH Conclusions follow',
+          category: 'SOLVED PYQ',
+          accent: 'emerald',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 12.7: Common Mistakes, Necessity vs. Possibility & Final Revision',
+      accent: 'emerald',
+      content:
+        'Lock in the critical distinction between possibility (“may be true”) and necessity (“must be true”). Validity ALWAYS demands necessity across every diagram consistent with the premises.',
+      keyPoints: [
+        'Mistake 1: Assuming “All A are B” implies “All B are A” — FALSE.',
+        'Mistake 2: Assuming “Some A are B” implies “Some B are not A” — FALSE.',
+        'Mistake 3: Treating two separate X marks as guaranteed to be the same person — FALSE.',
+        'Mistake 4: Assuming existence from universal statements under modern Boolean logic — FALSE.',
+        'Mistake 5: Confusing shaded (empty) regions with populated regions.',
+        'Mistake 6: Treating a merely possible conclusion as a valid (necessary) conclusion.',
+        'Final Quick Facts: John Venn developed Venn diagrams · 2 circles = 4 regions, 3 circles = 8 regions · Shading = empty · X = ≥ 1 member · A/E/I/O = All / No / Some / Some…not.',
+      ],
+    },
+    {
+      heading: 'Lesson 14.1: Indian Logic Master Revision — Introduction & Six Pramāṇas (Plus 4 Anupalabdhi Types)',
+      accent: 'violet',
+      content:
+        'This capstone revision chapter consolidates all of Indian Logic for UGC NET Paper 1: the six Pramāṇas (including the four classical subtypes of Anupalabdhi from Bhatta Mimamsa & Advaita Vedanta), the three separate Anumāna classifications, Pañcāvayava, Vyāpti, and all five Hetvābhāsas.',
+      tables: [
+        {
+          caption: 'Three Core Epistemological Terms',
+          headers: ['Sanskrit Term', 'Meaning', 'Smoke–Fire Example'],
+          rows: [
+            ['Pramā', 'Valid knowledge', 'Knowledge that the hill has fire'],
+            ['Pramātā', 'Knower', 'You (the observer)'],
+            ['Pramāṇa', 'Valid means / instrument of knowledge', 'Inference (Anumāna)'],
+          ],
+          highlightCol: 1,
+        },
+        {
+          caption: 'Four Commonly Taught Forms of Anupalabdhi (Bhatta Mimamsa & Advaita Vedanta)',
+          headers: ['Type', 'Meaning'],
+          rows: [
+            ['Svabhāvānupalabdhi', 'Non-perception of an object through its own nature'],
+            ['Kāraṇānupalabdhi', 'Non-perception of a cause, indicating absence of its effect'],
+            ['Vyāpakānupalabdhi', 'Non-perception of an all-pervading / universally associated condition'],
+            ['Viruddhānupalabdhi', 'Non-perception of something incompatible with the object'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Six Pramāṇas — Complete Quick-Recall Map',
+          root: 'Six Pramāṇas (Means of Valid Knowledge)',
+          branches: [
+            { label: '1. Pratyakṣa', subtitle: 'Perception', accent: 'blue', items: ['Laukika (ordinary)', 'Alaukika: Sāmānyalakṣaṇa, Jñānalakṣaṇa, Yogaja'] },
+            { label: '2. Anumāna', subtitle: 'Inference', accent: 'violet', items: ['Paksha, Sadhya, Hetu, Vyapti, Sapaksha, Vipaksha', '5 steps: P–H–U–U–N'] },
+            { label: '3. Upamāna', subtitle: 'Comparison', accent: 'teal', items: ['Word–object link via similarity (gavaya / cow)'] },
+            { label: '4. Śabda', subtitle: 'Verbal testimony', accent: 'emerald', items: ['Āpta (trustworthy speaker)', 'Vaidika & Laukika'] },
+            { label: '5. Arthāpatti', subtitle: 'Postulation', accent: 'amber', items: ['Reconciles conflicting facts (Devadatta eating at night)'] },
+            { label: '6. Anupalabdhi', subtitle: 'Non-apprehension', accent: 'rose', items: ['Absence of a book on an empty table', '4 subtypes (Bhatta / Advaita)'] },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 14.2: Three Separate Classification Systems of Anumāna',
+      accent: 'blue',
+      content:
+        'A frequent UGC NET trap is mixing up the three different ways Nyaya classifies inference. Keep each triad cleanly separated: Purpose, Cause–Effect Nature, and Vyāpti Concomitance.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Never Mix These 3 Classification Systems of Anumāna',
+          root: 'Classifications of Anumāna (Nyaya)',
+          branches: [
+            {
+              label: 'A. By Purpose',
+              subtitle: 'For whom?',
+              accent: 'blue',
+              items: [
+                'Svarthānumāna — inference for oneself',
+                'Parārthānumāna — inference for others (5 steps)',
+              ],
+            },
+            {
+              label: 'B. By Cause–Effect Relation',
+              subtitle: 'Causal direction',
+              accent: 'emerald',
+              items: [
+                'Pūrvavat — cause → effect (dark clouds → rain)',
+                'Śeṣavat — effect → cause (flooded river → rain)',
+                'Sāmānyatodṛṣṭa — general observation (sun position → movement)',
+              ],
+            },
+            {
+              label: 'C. By Concomitance (Vyāpti)',
+              subtitle: 'Positive / Negative',
+              accent: 'violet',
+              items: [
+                'Anvayi — positive concomitance',
+                'Vyatireki — negative concomitance',
+                'Anvaya-Vyatireki — both positive & negative',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 14.3: Schools × Accepted Pramāṇas (1 → 6 Ladder) & Pañcāvayava',
+      accent: 'emerald',
+      content:
+        'Lock in the exact 1–2–3–4–5–6 count sequence for matching questions, remembering that Nyaya accepts 4 (Pratyakṣa, Anumāna, Upamāna, Śabda) and Advaita Vedanta & Bhatta Mimamsa accept all 6.',
+      diagrams: [
+        {
+          kind: 'bar-chart',
+          title: 'Pramāṇas Accepted by Major Indian Schools (1 → 6)',
+          subtitle: 'Standard UGC NET textbook classification (note internal variations exist in sub-schools)',
+          unit: ' Pramāṇas',
+          bars: [
+            { label: 'Charvaka', value: 1, color: 'rose' },
+            { label: 'Buddhist & Vaisheshika', value: 2, color: 'amber' },
+            { label: 'Samkhya & Yoga', value: 3, color: 'teal' },
+            { label: 'Nyaya', value: 4, color: 'blue' },
+            { label: 'Prabhakara Mimamsa', value: 5, color: 'violet' },
+            { label: 'Bhatta Mimamsa & Advaita Vedanta', value: 6, color: 'emerald' },
+          ],
+        },
+        {
+          kind: 'argument-flow',
+          title: 'Pañcāvayava Worked Example (P–H–U–U–N)',
+          premises: [
+            '1. Pratijñā (Proposition): The hill has fire.',
+            '2. Hetu (Reason): Because it has smoke.',
+            '3. Udāharaṇa (Example): Wherever there is smoke, there is fire, as in a kitchen.',
+            '4. Upanaya (Application): The hill has smoke of that kind.',
+          ],
+          conclusion: '5. Nigamana (Conclusion): Therefore, the hill has fire.',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 14.4: Vyāpti & All Five Hetvābhāsas (Updated Examples)',
+      accent: 'rose',
+      content:
+        'Compare Vyāpti’s positive (Anvaya) and negative (Vyatireka) aspects alongside the five classical Hetvābhāsas (S–V–S–A–B) and their subtypes.',
+      formulas: [
+        {
+          label: '1. Savyabhichāra (Irregular Reason)',
+          formula: '“Sound is eternal because it is knowable.”',
+          example: 'Three types: Sādhāraṇa (in both +/− cases), Asādhāraṇa (in Paksha only), Anupasaṃhāri (too inclusive to compare).',
+          result: 'Irregular / Inconclusive',
+          category: 'S–V–S–A–B · 1',
+          accent: 'amber',
+        },
+        {
+          label: '2. Viruddha (Contradictory Reason)',
+          formula: '“Sound is eternal because it is produced.”',
+          example: 'Being produced actually establishes non-eternality—the exact opposite of eternality.',
+          result: 'Proves the opposite',
+          category: 'S–V–S–A–B · 2',
+          accent: 'rose',
+        },
+        {
+          label: '3. Satpratipakṣa (Counterbalanced Reason)',
+          formula: 'One inference opposed by an equally strong competing inference',
+          example: 'Reason A supports conclusion P while Reason B equally supports ¬P.',
+          result: 'Counterbalanced',
+          category: 'S–V–S–A–B · 3',
+          accent: 'violet',
+        },
+        {
+          label: '4. Asiddha (Unestablished Reason)',
+          formula: '“The sky-lotus is fragrant because it is a lotus.”',
+          example: 'Three types: Āśrayāsiddha (unestablished locus), Svarūpāsiddha (reason absent in subject), Vyāpyatvāsiddha (pervasion unestablished).',
+          result: 'Unestablished',
+          category: 'S–V–S–A–B · 4',
+          accent: 'blue',
+        },
+        {
+          label: '5. Bādhita (Contradicted Reason)',
+          formula: '“Fire is cold because it is a substance.”',
+          example: 'Direct perception proves ordinary fire is hot, overriding the inference.',
+          result: 'Contradicted by stronger knowledge',
+          category: 'S–V–S–A–B · 5',
+          accent: 'teal',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 14.5: 7 High-Yield Exam Distinctions & Final Revision Chart',
+      accent: 'amber',
+      content:
+        'Use this single-page distinction sheet and final revision chart right before attempting the 15-question Indian Logic practice test.',
+      tables: [
+        {
+          caption: '7 Frequently Tested Exam Distinctions (Indian Logic)',
+          headers: ['Pair', 'Exact Difference'],
+          rows: [
+            ['Pratyakṣa vs. Anumāna', 'Direct perception vs. inference'],
+            ['Upamāna vs. Śabda', 'Comparison vs. verbal testimony'],
+            ['Arthāpatti vs. Anumāna', 'Postulation to reconcile facts vs. inference from established Vyāpti'],
+            ['Anupalabdhi vs. Pratyakṣa', 'Knowledge of absence vs. direct perception of presence'],
+            ['Vyāpti vs. Hetu', 'Invariable relation vs. inferential reason'],
+            ['Viruddha vs. Bādhita', 'Reason proves the opposite vs. conclusion contradicted by stronger knowledge'],
+            ['Savyabhichāra vs. Asiddha', 'Irregular reason vs. unestablished reason'],
+          ],
+          highlightCol: 0,
+        },
+      ],
+      keyPoints: [
+        'Six Pramāṇas: Pratyakṣa (Perception) · Anumāna (Inference) · Upamāna (Comparison) · Śabda (Testimony) · Arthāpatti (Postulation) · Anupalabdhi (Non-apprehension).',
+        'Five Hetvābhāsas (S–V–S–A–B): Savyabhichāra (Irregular) · Viruddha (Contradictory) · Satpratipakṣa (Counterbalanced) · Asiddha (Unestablished) · Bādhita (Contradicted).',
+        'Five Members of Inference (P–H–U–U–N): Pratijñā → Hetu → Udāharaṇa → Upanaya → Nigamana.',
+      ],
+    },
+    {
+      heading: 'Lesson 15.1: Deduction (Certainty) vs. Induction (Probability) — Core Examples',
+      accent: 'blue',
+      content:
+        'Reasoning is arriving at a conclusion from one or more premises. This comprehensive evaluation chapter focuses on identifying, distinguishing, evaluating, and testing deductive and inductive arguments the way UGC NET Paper 1 examines them.',
+      diagrams: [
+        {
+          kind: 'concept-tree',
+          title: 'Fundamental Contrast — Deduction vs. Induction',
+          root: 'Evaluating Logical Arguments',
+          branches: [
+            {
+              label: 'Deductive Reasoning',
+              subtitle: 'Certainty · Necessity',
+              accent: 'blue',
+              items: [
+                'Evaluated by Validity & Soundness',
+                'Failure terms: Invalid / Unsound',
+                'Categorical syllogism (Socrates is mortal)',
+                'Mathematical proof (÷ 4 ⇒ even)',
+                'Conditional (Modus Ponens)',
+              ],
+            },
+            {
+              label: 'Inductive Reasoning',
+              subtitle: 'Probability · Support',
+              accent: 'emerald',
+              items: [
+                'Evaluated by Strength & Cogency',
+                'Failure terms: Weak / Uncogent',
+                'Generalisation, Prediction, Analogy',
+                'Causal reasoning & Statistical inference',
+                'Strong induction can still have a false conclusion',
+              ],
+            },
+          ],
+        },
+      ],
+      formulas: [
+        {
+          label: 'Modus Ponens (Valid Deductive Form)',
+          formula: 'If it rains, the ground becomes wet.  ·  It is raining.  →  The ground becomes wet.',
+          example: 'Mathematical example: If divisible by 4 ⇒ even; 20 is divisible by 4 ⇒ 20 is even.',
+          result: 'DEDUCTIVE (Necessary)',
+          category: 'DEDUCTION',
+          accent: 'blue',
+        },
+        {
+          label: 'Inductive Analogy (Probable Support)',
+          formula: 'Earth has liquid water & supports life  ·  Another planet has similar conditions  →  May support life',
+          example: 'Similarity supports the conclusion probabilistically without proving it.',
+          result: 'INDUCTIVE (Probable)',
+          category: 'INDUCTION',
+          accent: 'emerald',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 15.2: Complete Deductive vs. Inductive Comparison',
+      accent: 'emerald',
+      content:
+        'Note that “general-to-particular” and “particular-to-general” are helpful introductory patterns, NOT absolute rules. Deduction and induction are distinguished primarily by the kind of support the premises are intended to provide.',
+      tables: [
+        {
+          caption: 'Deductive vs. Inductive Reasoning — 7-Basis Comparison',
+          headers: ['Basis', 'Deductive Reasoning', 'Inductive Reasoning'],
+          rows: [
+            ['Aim', 'Necessity', 'Probability'],
+            ['Typical Movement', 'Often general → particular', 'Often particular → general'],
+            ['Evaluation Test', 'Validity / Invalidity', 'Strength / Weakness'],
+            ['Best Result', 'Soundness', 'Cogency'],
+            ['Failure Label', 'Unsoundness', 'Uncogency'],
+            ['Conclusion Guarantee', 'Must follow if valid & premises true', 'Likely to follow (not guaranteed)'],
+            ['Classic Example', 'Mathematical proof', 'Scientific generalisation'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 15.3: Validity & Soundness Matrix (4 Combinations)',
+      accent: 'violet',
+      content:
+        'Validity checks logical form—whether it is impossible for true premises to produce a false conclusion. Soundness requires BOTH validity AND actually true premises. Every sound argument is valid, but NOT every valid argument is sound!',
+      tables: [
+        {
+          caption: 'Four Possible Combinations — Validity × Premise Truth → Soundness',
+          headers: ['Validity (Form)', 'Truth of Premises', 'Result'],
+          rows: [
+            ['Valid', 'All premises TRUE', 'SOUND'],
+            ['Valid', 'At least one premise FALSE', 'Unsound'],
+            ['Invalid', 'All premises TRUE', 'Unsound'],
+            ['Invalid', 'At least one premise FALSE', 'Unsound'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'concentric-hierarchy',
+          title: 'Visual Check — Sound ⊂ Valid ⊂ Deductive',
+          subtitle: 'Only 1 of the 4 combinations (Valid + All True) produces a Sound argument.',
+          layers: [
+            { label: 'Deductive Arguments', detail: '4 possible validity × truth combinations', accent: 'blue' },
+            { label: 'Valid Arguments', detail: 'True premises can NEVER yield a false conclusion', accent: 'violet' },
+            { label: 'Sound Arguments', detail: 'Valid + ALL premises factually TRUE ✓', accent: 'emerald' },
+          ],
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 15.4: Inductive Strength Factors, Cogency & Uncogency',
+      accent: 'teal',
+      content:
+        'An inductive argument is cogent ONLY when it is strong AND all its premises are true. If it is weak OR has even one false premise, it is uncogent. Crucially, a large sample alone does NOT guarantee strength—a biased sample still yields a weak generalisation!',
+      keyPoints: [
+        'Factor 1 — Sample Size: Larger samples generally provide stronger support.',
+        'Factor 2 — Representativeness: The sample must accurately reflect the target population (avoid bias!).',
+        'Factor 3 — Relevant Evidence: Evidence must connect directly to the conclusion.',
+        'Factor 4 — Consistency: Independent observations should point to the same result.',
+        'Factor 5 — Alternative Explanations: Other possible causes must be ruled out.',
+      ],
+      tables: [
+        {
+          caption: 'Parallel Standards — Unsoundness vs. Uncogency',
+          headers: ['Deductive Reasoning', 'Inductive Reasoning'],
+          rows: [
+            ['Validity (all-or-nothing)', 'Strength (degree of support)'],
+            ['Soundness = Valid + True premises', 'Cogency = Strong + True premises'],
+            ['Unsoundness (invalid OR false premise)', 'Uncogency (weak OR false premise)'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 15.5: Evaluating All 5 Inductive Types & 6-Step Exam Workflow',
+      accent: 'amber',
+      content:
+        'Use the evaluation checklist below to judge any inductive argument and follow the 6-step workflow for evaluating any exam argument from scratch.',
+      tables: [
+        {
+          caption: 'Five Major Types of Inductive Reasoning — How to Evaluate Each',
+          headers: ['Type', 'Meaning', 'What to Check in Evaluation'],
+          rows: [
+            ['Generalisation', 'Particular cases → general rule', 'Sample size, selection & representativeness'],
+            ['Analogy', 'Shared similarities → further similarity', 'Are similarities relevant? Do key differences undermine it?'],
+            ['Prediction', 'Past observations → future expectation', 'Is the pattern stable? Have conditions changed?'],
+            ['Causal Inference', 'Observed link → cause-and-effect claim', 'Alternative causes, timing & evidence (Correlation ≠ Causation)'],
+            ['Statistical Inference', 'Sample data → population estimate', 'Sampling method, size, margin of error & possible bias'],
+          ],
+          highlightCol: 2,
+        },
+      ],
+      diagrams: [
+        {
+          kind: 'argument-flow',
+          title: '6-Step Exam Method for Evaluating Any Argument',
+          premises: [
+            '1. Identify the premises (statements offered as evidence or reasons).',
+            '2. Identify the conclusion (what the speaker tries to establish).',
+            '3. Classify intended reasoning: necessary (deductive) or probable (inductive)?',
+            '4. Apply the right test: Validity (deduction) or Strength (induction).',
+            '5. Check factual truth / support of the premises.',
+          ],
+          conclusion: '6. Final verdict: Sound / Unsound (deduction)  OR  Cogent / Uncogent (induction).',
+        },
+      ],
+    },
+    {
+      heading: 'Lesson 15.6: Frequently Confused Concepts & Last-Minute Revision Sheet',
+      accent: 'rose',
+      content:
+        'Remember: a statement can be factually true even inside an invalid argument, and a conclusion can be true by coincidence even when the premises fail to support it. Scan the 10-row trigger sheet below before the 12-question Chapter 15 quiz.',
+      tables: [
+        {
+          caption: '5 Frequently Confused Exam Questions',
+          headers: ['Concept', 'Exact Question It Asks'],
+          rows: [
+            ['Validity', 'Does the conclusion follow necessarily?'],
+            ['Truth', 'Is an individual statement factually correct?'],
+            ['Soundness', 'Is the deduction valid with all true premises?'],
+            ['Strength', 'How much probable support do the premises provide?'],
+            ['Cogency', 'Is the induction strong with all true premises?'],
+          ],
+          highlightCol: 1,
+        },
+        {
+          caption: 'Last-Minute Trigger Sheet (10 Instant Exam Cues)',
+          headers: ['If the Question Mentions…', 'Think Of…'],
+          rows: [
+            ['Necessary conclusion', 'Deduction'],
+            ['Probable conclusion', 'Induction'],
+            ['Premises cannot be true & conclusion false', 'Validity'],
+            ['Valid + true premises', 'Soundness'],
+            ['Degree of support', 'Inductive strength'],
+            ['Strong + true premises', 'Cogency'],
+            ['Sample to population', 'Statistical inference'],
+            ['Similarity between cases', 'Analogy'],
+            ['Past pattern to future event', 'Prediction'],
+            ['Cause-and-effect relationship', 'Causal inference'],
+          ],
+          highlightCol: 1,
+        },
+      ],
+    },
+    {
       heading: '1. Categorical Logic & Classical Square of Opposition',
       content:
         'Categorical propositions fall into four standard forms: A (Universal Affirmative: All S are P), E (Universal Negative: No S are P), I (Particular Affirmative: Some S are P), and O (Particular Negative: Some S are not P). Term distribution follows ASEBINOP: A distributes Subject, E distributes Both, I distributes Neither, O distributes Predicate.',
+      diagrams: [
+        {
+          kind: 'square-of-opposition',
+          title: 'Classical Square of Opposition',
+        },
+        {
+          kind: 'aeio-venn-grid',
+          title: 'Quick Venn Diagram Reference (A, E, I, O)',
+        },
+      ],
       keyPoints: [
         'Contradictories (A↔O, E↔I): strictly opposite truth values—cannot both be true and cannot both be false.',
         'Contraries (A↔E): cannot both be true, CAN both be false.',

@@ -93,11 +93,83 @@ export interface FormulaCard {
   accent?: NoteAccent;
 }
 
+export interface StudyTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+  highlightCol?: number;
+}
+
+export type StudyDiagramSpec =
+  | { kind: 'aeio-venn-grid'; title?: string }
+  | {
+      kind: 'venn-single';
+      type: 'A' | 'E' | 'I' | 'O';
+      subject?: string;
+      predicate?: string;
+      example?: string;
+    }
+  | {
+      kind: 'argument-flow';
+      premises: string[];
+      conclusion: string;
+      title?: string;
+    }
+  | {
+      kind: 'proposition-anatomy';
+      quantifier: string;
+      subject: string;
+      copula: string;
+      predicate: string;
+      title?: string;
+    }
+  | { kind: 'square-of-opposition'; title?: string }
+  | { kind: 'syllogism-figures'; title?: string }
+  | {
+      kind: 'concept-tree';
+      title?: string;
+      root: string;
+      branches: {
+        label: string;
+        subtitle?: string;
+        accent?: NoteAccent;
+        items: string[];
+      }[];
+    }
+  | {
+      kind: 'concentric-hierarchy';
+      title?: string;
+      subtitle?: string;
+      layers: {
+        label: string;
+        detail: string;
+        accent?: NoteAccent;
+      }[];
+    }
+  | {
+      kind: 'venn-relations-trio';
+      title?: string;
+    }
+  | {
+      kind: 'venn-three-circle';
+      title?: string;
+      labels?: [string, string, string];
+    }
+  | {
+      kind: 'bar-chart';
+      title: string;
+      subtitle?: string;
+      unit?: string;
+      bars: { label: string; value: number; color?: NoteAccent }[];
+    };
+
 export interface DetailedNoteSection {
   heading: string;
   content: string;
   formulas?: FormulaCard[];
   keyPoints?: string[];
+  tables?: StudyTable[];
+  diagrams?: StudyDiagramSpec[];
   accent?: NoteAccent;
 }
 

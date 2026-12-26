@@ -8,17 +8,56 @@ import {
   Calculator,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ChevronsDownUp,
+  ChevronsUpDown,
   Compass,
   Copy,
   GitBranch,
   KeyRound,
   Lightbulb,
   ListFilter,
+  Printer,
   Scale,
   Sigma,
+  Table2,
   TrendingUp,
 } from 'lucide-react';
 import type { DetailedNoteSection, FormulaCard, NoteAccent } from '../types/esphere';
+import { StudyDiagramBlock, StudyTableBlock } from './StudyDiagrams';
+
+type NoteFontSize = 'sm' | 'md' | 'lg';
+const FONT_SIZE_KEY = 'esphere:note-font-size';
+
+function readStoredFontSize(): NoteFontSize {
+  if (typeof window === 'undefined') return 'md';
+  try {
+    const raw = window.localStorage.getItem(FONT_SIZE_KEY);
+    if (raw === 'sm' || raw === 'md' || raw === 'lg') return raw;
+  } catch {
+    // ignore storage errors
+  }
+  return 'md';
+}
+
+const PROSE_SIZE_CLASS: Record<NoteFontSize, string> = {
+  sm: 'text-[13.5px] leading-[1.66]',
+  md: 'text-[14.5px] leading-[1.74]',
+  lg: 'text-[16px] leading-[1.8]',
+};
+
+const FORMULA_SIZE_CLASS: Record<NoteFontSize, string> = {
+  sm: 'text-[15px] sm:text-[16px]',
+  md: 'text-[16.5px] sm:text-[17.5px]',
+  lg: 'text-[18.5px] sm:text-[20px]',
+};
+
+const EXAMPLE_SIZE_CLASS: Record<NoteFontSize, string> = {
+  sm: 'text-[11.5px]',
+  md: 'text-[12px]',
+  lg: 'text-[13.5px]',
+};
 
 export interface AccentTheme {
   id: NoteAccent;
@@ -422,10 +461,12 @@ export function FormulaCardGrid({
   formulas,
   compact = false,
   sectionHeading = '',
+  fontSize = 'md',
 }: {
   formulas: FormulaCard[];
   compact?: boolean;
   sectionHeading?: string;
+  fontSize?: NoteFontSize;
 }) {
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
@@ -526,7 +567,7 @@ export function FormulaCardGrid({
                     </span>
                   </div>
                   <p
-                    className={`font-math italic font-semibold text-[16.5px] sm:text-[17.5px] leading-snug break-words ${theme.formulaText}`}
+                    className={`font-math italic font-semibold ${FORMULA_SIZE_CLASS[fontSize]} leading-snug break-words ${theme.formulaText}`}
                   >
                     {card.formula}
                   </p>
@@ -539,7 +580,7 @@ export function FormulaCardGrid({
                   <span className="inline-flex items-center justify-center font-mono text-[9.5px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-200/90 text-slate-700 dark:bg-slate-800 dark:text-slate-300 shrink-0 mt-0.5 w-[64px]">
                     Example
                   </span>
-                  <p className="font-mono text-[12px] leading-relaxed text-slate-800 dark:text-slate-200 tabular-nums break-words flex-1">
+                  <p className={`font-mono ${EXAMPLE_SIZE_CLASS[fontSize]} leading-relaxed text-slate-800 dark:text-slate-200 tabular-nums break-words flex-1`}>
                     <FormattedSegment text={card.example} />
                   </p>
                 </div>
@@ -581,11 +622,13 @@ export function KeyPointsList({
   compact = false,
   accent = 'blue',
   title = 'Key Takeaways & Quick Rules',
+  fontSize = 'md',
 }: {
   points: string[];
   compact?: boolean;
   accent?: NoteAccent;
   title?: string;
+  fontSize?: NoteFontSize;
 }) {
   const sectionTheme = NOTE_THEMES[accent];
 
@@ -611,7 +654,7 @@ export function KeyPointsList({
           return (
             <li
               key={pIdx}
-              className={`flex items-start gap-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 border-l-[3px] ${rowTheme.sectionStripe} px-3 py-2.5 text-[13.5px] text-slate-700 dark:text-slate-300 leading-relaxed`}
+              className={`flex items-start gap-2.5 rounded-xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60 border-l-[3px] ${rowTheme.sectionStripe} px-3 py-2.5 ${PROSE_SIZE_CLASS[fontSize]} text-slate-700 dark:text-slate-300`}
             >
               <span
                 className={`font-mono text-[10.5px] font-bold px-1.5 py-0.5 rounded tabular-nums shrink-0 mt-0.5 ${rowTheme.indexBadge}`}
@@ -767,7 +810,22 @@ export function DetailedNotesDeck({
   const [filterMode, setFilterMode] = useState<'all' | 'formulas'>('all');
   const [accentFilter, setAccentFilter] = useState<NoteAccent | 'all'>('all');
   const [compact, setCompact] = useState(false);
+  const [fontSize, setFontSize] = useState<NoteFontSize>(() => readStoredFontSize());
+  const [collapsedMap, setCollapsedMap] = useState<Record<string, boolean>>({});
   const [copiedAll, setCopiedAll] = useState(false);
+
+  const handleSetFontSize = (next: NoteFontSize) => {
+    setFontSize(next);
+    try {
+      window.localStorage.setItem(FONT_SIZE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const toggleSection = (key: string) => {
+    setCollapsedMap((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const sectionMetas = useMemo(
     () => sections.map((s) => detectSectionMeta(s)),
@@ -883,6 +941,69 @@ export function DetailedNotesDeck({
               </div>
             )}
 
+            {/* Font Size Switcher (A- / A / A+) */}
+            <div
+              role="group"
+              aria-label="Reading font size"
+              className="inline-flex items-center p-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80"
+            >
+              {(
+                [
+                  ['sm', 'A−', 'Smaller text'],
+                  ['md', 'A', 'Default text'],
+                  ['lg', 'A+', 'Larger text'],
+                ] as const
+              ).map(([size, label, aria]) => (
+                <button
+                  key={size}
+                  type="button"
+                  aria-label={aria}
+                  aria-pressed={fontSize === size}
+                  onClick={() => handleSetFontSize(size)}
+                  className={`px-2 py-1 text-[11px] font-mono font-bold rounded-md transition-colors whitespace-nowrap ${
+                    fontSize === size
+                      ? 'bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 shadow-xs'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {visibleEntries.length > 1 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const allCollapsed = visibleEntries.every(
+                    ({ section, idx }) => collapsedMap[`${section.heading}-${idx}`]
+                  );
+                  const next: Record<string, boolean> = {};
+                  if (!allCollapsed) {
+                    visibleEntries.forEach(({ section, idx }) => {
+                      next[`${section.heading}-${idx}`] = true;
+                    });
+                  }
+                  setCollapsedMap(next);
+                }}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+              >
+                {visibleEntries.every(
+                  ({ section, idx }) => collapsedMap[`${section.heading}-${idx}`]
+                ) ? (
+                  <>
+                    <ChevronsUpDown className="w-3.5 h-3.5" />
+                    <span>Expand All</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronsDownUp className="w-3.5 h-3.5" />
+                    <span>Collapse All</span>
+                  </>
+                )}
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setCompact((prev) => !prev)}
@@ -890,6 +1011,15 @@ export function DetailedNotesDeck({
             >
               <AlignJustify className="w-3.5 h-3.5" />
               <span>{compact ? 'Comfortable' : 'Compact'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Print</span>
             </button>
 
             <button
@@ -959,67 +1089,119 @@ export function DetailedNotesDeck({
         {visibleEntries.map(({ section, meta, idx }) => {
           const theme = NOTE_THEMES[meta.accent];
           const SectionIcon = meta.Icon;
+          const sectionKey = `${section.heading}-${idx}`;
+          const isCollapsed = Boolean(collapsedMap[sectionKey]);
 
           return (
             <section
-              key={`${section.heading}-${idx}`}
+              key={sectionKey}
               className={`bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 border-l-4 ${theme.sectionStripe} rounded-2xl shadow-xs ${
                 compact ? 'p-4 sm:p-5 space-y-3.5' : 'p-5 sm:p-7 space-y-5'
               }`}
             >
-              {/* Editorial Section Header with Decorative Badges */}
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span
-                    className={`inline-flex items-center justify-center w-7 h-7 rounded-lg border shrink-0 ${theme.headingIconBg}`}
-                  >
-                    <SectionIcon className="w-3.5 h-3.5" />
-                  </span>
-                  <span
-                    className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums ${theme.indexBadge}`}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <NoteBadge accent={meta.accent}>{meta.tag}</NoteBadge>
-                  {section.formulas && section.formulas.length > 0 && (
-                    <NoteBadge accent="blue" icon={Sigma}>
-                      {section.formulas.length}{' '}
-                      {section.formulas.length === 1 ? 'formula' : 'formulas'}
-                    </NoteBadge>
-                  )}
-                  {section.keyPoints && section.keyPoints.length > 0 && (
-                    <NoteBadge accent="emerald" icon={KeyRound}>
-                      {section.keyPoints.length}{' '}
-                      {section.keyPoints.length === 1 ? 'rule' : 'rules'}
-                    </NoteBadge>
-                  )}
+              {/* Collapsible Editorial Section Header with Decorative Badges */}
+              <button
+                type="button"
+                aria-expanded={!isCollapsed}
+                onClick={() => toggleSection(sectionKey)}
+                className="w-full text-left flex items-start justify-between gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
+              >
+                <div className="space-y-2.5 min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center justify-center w-7 h-7 rounded-lg border shrink-0 ${theme.headingIconBg}`}
+                    >
+                      <SectionIcon className="w-3.5 h-3.5" />
+                    </span>
+                    <span
+                      className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums ${theme.indexBadge}`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <NoteBadge accent={meta.accent}>{meta.tag}</NoteBadge>
+                    {section.formulas && section.formulas.length > 0 && (
+                      <NoteBadge accent="blue" icon={Sigma}>
+                        {section.formulas.length}{' '}
+                        {section.formulas.length === 1 ? 'formula' : 'formulas'}
+                      </NoteBadge>
+                    )}
+                    {section.keyPoints && section.keyPoints.length > 0 && (
+                      <NoteBadge accent="emerald" icon={KeyRound}>
+                        {section.keyPoints.length}{' '}
+                        {section.keyPoints.length === 1 ? 'rule' : 'rules'}
+                      </NoteBadge>
+                    )}
+                    {section.diagrams && section.diagrams.length > 0 && (
+                      <NoteBadge accent="violet">
+                        {section.diagrams.length}{' '}
+                        {section.diagrams.length === 1 ? 'diagram' : 'diagrams'}
+                      </NoteBadge>
+                    )}
+                    {section.tables && section.tables.length > 0 && (
+                      <NoteBadge accent="teal" icon={Table2}>
+                        {section.tables.length}{' '}
+                        {section.tables.length === 1 ? 'table' : 'tables'}
+                      </NoteBadge>
+                    )}
+                  </div>
+                  <h3 className="font-display text-lg sm:text-[22px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug text-balance group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
+                    {section.heading}
+                  </h3>
                 </div>
-                <h3 className="font-display text-lg sm:text-[22px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug text-balance">
-                  {section.heading}
-                </h3>
-              </div>
+                <span className="mt-1 p-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/70 text-slate-500 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white shrink-0 no-print">
+                  {isCollapsed ? (
+                    <ChevronDown className="w-4 h-4" />
+                  ) : (
+                    <ChevronUp className="w-4 h-4" />
+                  )}
+                </span>
+              </button>
 
-              {/* Body explanation with comfortable reading measure & math serif inline highlights */}
-              <p className="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.74] max-w-[74ch]">
-                <FormattedSegment text={section.content} />
-              </p>
+              {!isCollapsed && (
+                <>
+                  {/* Body explanation with comfortable reading measure & math serif inline highlights */}
+                  <p className={`${PROSE_SIZE_CLASS[fontSize]} text-slate-700 dark:text-slate-300 max-w-[74ch]`}>
+                    <FormattedSegment text={section.content} />
+                  </p>
 
-              {/* Color-Coded Formula + Inline Worked Example Cards */}
-              {section.formulas && section.formulas.length > 0 && (
-                <FormulaCardGrid
-                  formulas={section.formulas}
-                  compact={compact}
-                  sectionHeading={section.heading}
-                />
-              )}
+                  {/* Visual Figures, Venn Diagrams, Flowcharts & Graphs */}
+                  {section.diagrams && section.diagrams.length > 0 && (
+                    <div className="space-y-4">
+                      {section.diagrams.map((diagram, dIdx) => (
+                        <StudyDiagramBlock key={dIdx} diagram={diagram} />
+                      ))}
+                    </div>
+                  )}
 
-              {/* Key Takeaways & Rules */}
-              {section.keyPoints && section.keyPoints.length > 0 && (
-                <KeyPointsList
-                  points={section.keyPoints}
-                  compact={compact}
-                  accent={meta.accent}
-                />
+                  {/* Color-Coded Comparison Tables */}
+                  {section.tables && section.tables.length > 0 && (
+                    <div className="space-y-4">
+                      {section.tables.map((table, tIdx) => (
+                        <StudyTableBlock key={tIdx} table={table} />
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Color-Coded Formula + Inline Worked Example Cards */}
+                  {section.formulas && section.formulas.length > 0 && (
+                    <FormulaCardGrid
+                      formulas={section.formulas}
+                      compact={compact}
+                      sectionHeading={section.heading}
+                      fontSize={fontSize}
+                    />
+                  )}
+
+                  {/* Key Takeaways & Rules */}
+                  {section.keyPoints && section.keyPoints.length > 0 && (
+                    <KeyPointsList
+                      points={section.keyPoints}
+                      compact={compact}
+                      accent={meta.accent}
+                      fontSize={fontSize}
+                    />
+                  )}
+                </>
               )}
             </section>
           );

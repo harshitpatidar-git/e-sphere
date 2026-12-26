@@ -6,18 +6,30 @@ import { CurriculumView } from './components/CurriculumView';
 import { SandboxesView } from './components/SandboxesView';
 import { ExamHubsView, type ExamLaunchTarget } from './components/ExamHubsView';
 import { BookmarksView } from './components/BookmarksView';
+import { PlansView } from './components/PlansView';
 import { CuratorStudioModal } from './components/CuratorStudioModal';
+import { GlobalSearchModal } from './components/GlobalSearchModal';
+import { SITE_CONFIG } from './config/siteConfig';
+
+const VALID_SECTIONS: NavSection[] = ['curriculum', 'sandboxes', 'exams', 'bookmarks', 'plans'];
+
+function getInitialSection(): NavSection {
+  if (typeof window === 'undefined') return 'curriculum';
+  const param = new URLSearchParams(window.location.search).get('view');
+  return VALID_SECTIONS.includes(param as NavSection) ? (param as NavSection) : 'curriculum';
+}
 
 export default function App() {
   const [data, setData] = useState<BootstrapData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
-  const [activeSection, setActiveSection] = useState<NavSection>('curriculum');
+  const [activeSection, setActiveSection] = useState<NavSection>(getInitialSection);
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null);
   const [examTarget, setExamTarget] = useState<ExamLaunchTarget | null>(null);
 
   const [curatorOpen, setCuratorOpen] = useState<boolean>(false);
+  const [searchOpen, setSearchOpen] = useState<boolean>(false);
   // Bearer token held strictly in React state memory (never localStorage/sessionStorage)
   const [curatorToken, setCuratorToken] = useState<string | null>(null);
 
@@ -29,6 +41,68 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
   }, [darkMode]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    const brand = SITE_CONFIG.brandName;
+    const activeTopic =
+      activeSection === 'curriculum' && selectedTopicId
+        ? data?.topics.find((t) => t.id === selectedTopicId)
+        : undefined;
+
+    let title = `${brand} – ${SITE_CONFIG.tagline}`;
+    let description =
+      'Free Computer Science learning hub for UGC NET CS (Paper 1 & 2), GATE CS, MCA, and B.Tech CSE with visual notes, interactive sandboxes, and PYQ archive.';
+
+    if (activeTopic) {
+      title = `${activeTopic.title} | ${brand}`;
+      description = `Study ${activeTopic.title} with curated video lecture, short notes, detailed notes, and exam-ready flashcards on ${brand}.`;
+    } else if (activeSection === 'exams') {
+      title = `UGC NET CS & GATE CS Exam Hubs | ${brand}`;
+      description =
+        'Prepare for UGC NET Paper 1 (including Unit VI Logical Reasoning with 165+ MCQs), Paper 2 CS Code 87, and GATE CS with visual notes and PYQ archive.';
+    } else if (activeSection === 'sandboxes') {
+      title = `Interactive CS Sandboxes | ${brand}`;
+      description =
+        'Hands-on Computer Science simulators: CPU Scheduling Gantt, Big-O Growth, Comparison Sort, DB Normalization, TCP 3-Way Handshake, and OOP Dispatch.';
+    } else if (activeSection === 'bookmarks') {
+      title = `Saved Bookmarks | ${brand}`;
+      description = `Your bookmarked Computer Science topics and exam units saved inside ${brand}.`;
+    } else if (activeSection === 'plans') {
+      title = `Plans, Packs & Self-Hosting | ${brand}`;
+      description = `Explore ${brand} student plans, crash packs, MCA/B.Tech placement kits, white-label B2B licensing, and open-source deployment guides.`;
+    }
+
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', description);
+
+    try {
+      const url = new URL(window.location.href);
+      if (activeSection === 'curriculum') {
+        url.searchParams.delete('view');
+      } else {
+        url.searchParams.set('view', activeSection);
+      }
+      window.history.replaceState(null, '', url.toString());
+    } catch {
+      // Ignore history errors inside restricted iframe contexts
+    }
+  }, [activeSection, selectedTopicId, data?.topics]);
 
   useEffect(() => {
     let active = true;
@@ -131,6 +205,7 @@ export default function App() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onOpenCurator={() => setCuratorOpen(true)}
+        onOpenSearch={() => setSearchOpen(true)}
       />
 
       <main className="flex-1">
@@ -219,6 +294,17 @@ export default function App() {
                 onToggleProgress={handleToggleProgress}
               />
             )}
+
+            {activeSection === 'plans' && (
+              <PlansView
+                onOpenCurriculum={() => {
+                  setSelectedTopicId(null);
+                  setActiveSection('curriculum');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                onOpenExams={() => handleJumpToExam({ mode: 'ugc-net' })}
+              />
+            )}
           </>
         )}
       </main>
@@ -226,7 +312,7 @@ export default function App() {
       <footer className="border-t border-slate-200/80 dark:border-slate-800/90 bg-white dark:bg-slate-950 no-print">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
           <span className="text-center sm:text-left">
-            E-Sphere · B.Tech CSE, BCA, MCA, UGC NET CS &amp; GATE CS Learning Hub
+            {SITE_CONFIG.brandName} · MIT Licensed · Self-Hostable CS &amp; Exam Hub
           </span>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
@@ -262,31 +348,70 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => {
+                setActiveSection('plans');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="hover:text-slate-900 dark:hover:text-slate-200"
+            >
+              Plans &amp; Pricing
+            </button>
+            <button
+              type="button"
               onClick={() => setCuratorOpen(true)}
               className="hover:text-slate-900 dark:hover:text-slate-200"
             >
               Curator Studio
             </button>
+            {SITE_CONFIG.sourceCodeUrl && (
+              <a
+                href={SITE_CONFIG.sourceCodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-slate-900 dark:hover:text-slate-200"
+              >
+                Source Code
+              </a>
+            )}
+            {SITE_CONFIG.contactEmail && (
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="hover:text-slate-900 dark:hover:text-slate-200"
+              >
+                Contact
+              </a>
+            )}
           </div>
         </div>
       </footer>
 
       {data && (
-        <CuratorStudioModal
-          open={curatorOpen}
-          onClose={() => setCuratorOpen(false)}
-          subjects={data.subjects}
-          topics={data.topics}
-          curatorToken={curatorToken}
-          onTokenChange={setCuratorToken}
-          onDataUpdated={(updated, selectId) => {
-            setData(updated);
-            if (selectId) {
-              setSelectedTopicId(selectId);
-              setActiveSection('curriculum');
-            }
-          }}
-        />
+        <>
+          <GlobalSearchModal
+            open={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            subjects={data.subjects}
+            topics={data.topics}
+            exams={data.exams}
+            onSelectTopic={handleJumpToTopic}
+            onSelectExamTarget={handleJumpToExam}
+          />
+          <CuratorStudioModal
+            open={curatorOpen}
+            onClose={() => setCuratorOpen(false)}
+            subjects={data.subjects}
+            topics={data.topics}
+            curatorToken={curatorToken}
+            onTokenChange={setCuratorToken}
+            onDataUpdated={(updated, selectId) => {
+              setData(updated);
+              if (selectId) {
+                setSelectedTopicId(selectId);
+                setActiveSection('curriculum');
+              }
+            }}
+          />
+        </>
       )}
     </div>
   );

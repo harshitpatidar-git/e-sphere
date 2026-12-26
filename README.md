@@ -12,8 +12,9 @@
 * **10 Core CS Subjects (`CS-201` to `CS-402`)**: Covers Data Structures & Algorithms, Computer Organization & Digital Logic, Object-Oriented Programming & Python, Operating Systems, Database Management Systems & SQL, Computer Networks, Theory of Computation & Compiler Design, Software Engineering & Testing, System Design & Architecture, and Artificial Intelligence & Machine Learning across **B.Tech CSE**, **BCA**, and **MCA**.
 * **Per-Topic Study Workspace**: Includes 1 curated YouTube lecture (direct link + optional inline embed + chapter timestamps), **Short Notes & Code**, **Long / Detailed Notes**, **Exam Notes & Viva Flashcards**, Markdown `.md` export, and print-ready study sheets.
 * **6 Custom-Built Interactive CS Sandboxes**: Big-O Growth Explorer, Comparison Sort Stepper, CPU Scheduling Gantt Simulator, Database Normalization Stepper (UNF–BCNF + SQL DDL), TCP 3-Way Handshake State Machine, and OOP Dynamic Dispatch Explorer.
-* **UGC NET & GATE CS Exam Hubs**: Covers all 10 units of UGC NET Paper 1, all 10 units of UGC NET Paper 2 (Code 87), and all GATE CS sections with curated videos, dual-depth notes, self-check MCQs, and Markdown packs.
+* **UGC NET & GATE CS Exam Hubs**: Covers all 10 units of UGC NET Paper 1—including a complete visual **Unit VI: Logical Reasoning** suite (165+ MCQs, Venn diagram SVGs, Classical Square of Opposition, Indian Logic Pramāṇas & Hetvābhāsas)—all 10 units of UGC NET Paper 2 (Code 87), and all GATE CS sections with curated videos, dual-depth notes, self-check MCQs, and Markdown packs.
 * **Community PYQ Archive**: Open upload & download hub for previous year question papers (`.pdf`, `.md`, `.txt`) filterable by exam, paper, **year**, and **month**.
+* **White-Label Plans & Monetization View**: Ready-to-launch pricing tiers (Free Starter, Pro Pass, Crash Pack, Placement Kit, Live Cohort, and College/Coaching B2B License) powered strictly by public `VITE_*` checkout links—zero secret keys or fake payment flows.
 * **Curator Studio**: Protected by server-verified Bearer token authentication (`CURATOR_PASSCODE` environment variable or one-time first-run passcode setup) with live persistence across page reloads.
 
 ---
@@ -115,11 +116,46 @@ Serves the production build and `/api/*` routes on port `3000` (or `process.env.
 
 ---
 
+## Deploy Anywhere (Open-Source)
+
+E-Sphere runs cleanly on any VPS, PaaS, or container host with zero proprietary cloud lock-in:
+
+* **Docker Compose (VPS / Self-Hosted)** — includes a persistent `esphere_data` volume and `/api/health` check:
+  ```bash
+  docker compose up -d --build
+  ```
+* **Render** — push your fork and create a new Blueprint using the included `render.yaml` (`healthCheckPath: /api/health`).
+* **Railway** — connect your repo; `railway.json` automatically builds the multi-stage Node 22 `Dockerfile` and serves on `PORT`.
+* **Custom Domain & SEO** — set `APP_URL=https://yourdomain.in` in your environment so the dynamic `/robots.txt` and `/sitemap.xml` routes emit canonical URLs alongside Schema.org `WebApplication` JSON-LD, OpenGraph tags, and per-view document titles. Submit `/sitemap.xml` to Google Search Console after launch.
+
+---
+
+## White-Label & Monetization Setup (Razorpay / Gumroad / Stripe)
+
+Customize branding and connect your own hosted payment links purely through `.env` variables (see `.env.example` — **never store secret API keys in the frontend**):
+
+| Variable | Purpose |
+| :--- | :--- |
+| `VITE_BRAND_NAME` | Site brand name shown in header, footer, Plans view, and page titles (default: `E-Sphere`) |
+| `VITE_SITE_TAGLINE` | Subtitle used in SEO titles |
+| `VITE_CONTACT_EMAIL` | Optional support / B2B inquiry `mailto:` link |
+| `VITE_TELEGRAM_URL` / `VITE_WHATSAPP_URL` / `VITE_YOUTUBE_URL` | Optional community links shown on the Plans page |
+| `VITE_SOURCE_REPO_URL` | Optional link to your open-source GitHub fork |
+| `VITE_PRO_CHECKOUT_URL` | Razorpay Payment Page, Gumroad, LemonSqueezy, or Stripe link for the Pro Pass (₹299) |
+| `VITE_CRASH_PACK_URL` | Hosted checkout link for the One-Time Crash Pack (₹149) |
+| `VITE_PLACEMENT_KIT_URL` | Hosted checkout link for the MCA / B.Tech Placement Kit (₹249) |
+| `VITE_LIVE_COHORT_URL` | Hosted checkout link for the Live Cohort & Doubt Batch (₹699) |
+| `VITE_B2B_INQUIRY_URL` | Inquiry or checkout link for the College / Coaching White-Label License (₹15,000+) |
+
+Paid buttons remain gracefully disabled with a setup hint until their corresponding `VITE_*` URL is provided.
+
+---
+
 ## Technologies Used
 
 * **Frontend & UI**: TypeScript, React, Tailwind CSS, Vite
 * **Backend & Persistence**: Node.js, Express, `tsx`, local file-system storage (`data/`) with Bearer token auth (`CURATOR_PASSCODE`)
-* **Tooling & Deployment**: Git, GitHub Actions (`.github/workflows/ci.yml`), VS Code, Docker, Render / Railway / Cloud Run
+* **Tooling & Deployment**: Git, GitHub Actions (`.github/workflows/ci.yml`), VS Code, Docker, Docker Compose, Render (`render.yaml`), Railway (`railway.json`)
 
 ---
 
@@ -137,4 +173,4 @@ Give a ⭐️ if you find **E-Sphere** helpful for Computer Science coursework, 
 
 ## License
 
-This project currently has no license file and is shared as-is for educational demonstration; add an explicit license file (such as MIT) if you intend to grant formal reuse rights to others.
+This project is open source and licensed under the **MIT License** — see the [`LICENSE`](./LICENSE) file for full details.

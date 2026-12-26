@@ -45,7 +45,25 @@ export interface ExamLaunchTarget {
   mode?: HubMode;
   paperId?: string;
   unitId?: string;
+  lessonId?: string;
   nonce?: number;
+}
+
+const QUIZ_STORAGE_KEY = 'esphere:quiz-answers-v1';
+
+function readStoredAnswers(): Record<string, number> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(QUIZ_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, number>;
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return {};
 }
 
 interface ExamHubsViewProps {
@@ -106,7 +124,9 @@ export function ExamHubsView({
   const [hubMode, setHubMode] = useState<HubMode>(initialSelection.mode);
   const [selectedPaperId, setSelectedPaperId] = useState<string>(initialSelection.paperId);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(initialSelection.unitId);
-  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(
+    launchTarget?.lessonId ?? null
+  );
   const [expandedUnits, setExpandedUnits] = useState<Record<string, boolean>>(() =>
     initialSelection.unitId ? { [initialSelection.unitId]: true } : {}
   );
@@ -114,8 +134,21 @@ export function ExamHubsView({
   const [showEmbed, setShowEmbed] = useState<boolean>(true);
   const [usePrivacyEmbed, setUsePrivacyEmbed] = useState<boolean>(false);
   const [mobileUnitPickerOpen, setMobileUnitPickerOpen] = useState<boolean>(false);
-  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [answers, setAnswers] = useState<Record<string, number>>(() => readStoredAnswers());
+  const [quizFilterMode, setQuizFilterMode] = useState<'all' | 'missed'>('all');
   const [bannerError, setBannerError] = useState<boolean>(false);
+
+  const persistAnswers = (updater: (prev: Record<string, number>) => Record<string, number>) => {
+    setAnswers((prev) => {
+      const next = updater(prev);
+      try {
+        window.localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+      return next;
+    });
+  };
 
   const activeExam =
     exams.find((e) => e.id === (hubMode === 'pyqs' ? 'ugc-net' : hubMode)) ?? exams[0];
@@ -189,10 +222,24 @@ export function ExamHubsView({
   };
 
   const handleResetQuestions = (questions: ExamQuestion[]) => {
-    setAnswers((prev) => {
+    setQuizFilterMode('all');
+    persistAnswers((prev) => {
       const next = { ...prev };
       for (const q of questions) {
         delete next[q.id];
+      }
+      return next;
+    });
+  };
+
+  const handleRetryWrong = (questions: ExamQuestion[]) => {
+    setQuizFilterMode('all');
+    persistAnswers((prev) => {
+      const next = { ...prev };
+      for (const q of questions) {
+        if (prev[q.id] !== undefined && prev[q.id] !== q.correctIndex) {
+          delete next[q.id];
+        }
       }
       return next;
     });
@@ -324,6 +371,14 @@ export function ExamHubsView({
     const correctCount = questions.filter(
       (q) => answers[q.id] === q.correctIndex
     ).length;
+    const wrongQuestions = questions.filter(
+      (q) => answers[q.id] !== undefined && answers[q.id] !== q.correctIndex
+    );
+    const wrongCount = wrongQuestions.length;
+    const accuracyPct =
+      answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : null;
+    const effectiveFilter = quizFilterMode === 'missed' && wrongCount > 0 ? 'missed' : 'all';
+    const visibleQuestions = effectiveFilter === 'missed' ? wrongQuestions : questions;
 
     return (
       <div
@@ -332,24 +387,72 @@ export function ExamHubsView({
       >
         <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="space-y-1">
-            <NoteBadge accent="violet" icon={HelpCircle}>
-              Practice Quiz
-            </NoteBadge>
+            <div className="flex flex-wrap items-center gap-2">
+              <NoteBadge accent="violet" icon={HelpCircle}>
+                Practice Quiz
+              </NoteBadge>
+              {accuracyPct !== null && (
+                <NoteBadge
+                  accent={
+                    accuracyPct >= 80
+                      ? 'emerald'
+                      : accuracyPct >= 60
+                        ? 'amber'
+                        : 'rose'
+                  }
+                >
+                  {accuracyPct >= 80
+                    ? `Strong · ${accuracyPct}%`
+                    : accuracyPct >= 60
+                      ? `Review · ${accuracyPct}%`
+                      : `Weak Spot · ${accuracyPct}%`}
+                </NoteBadge>
+              )}
+            </div>
             <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
               {heading}
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              {subtitle}
+              {subtitle} Progress is saved automatically in your browser.
             </p>
           </div>
-          <div className="flex items-center gap-3 text-xs shrink-0">
+          <div className="flex flex-wrap items-center gap-2 text-xs shrink-0">
             <span className="font-mono tabular-nums text-slate-600 dark:text-slate-300">
               Score:{' '}
               <strong className="text-emerald-700 dark:text-emerald-400">
                 {correctCount}/{questions.length}
               </strong>{' '}
-              <span className="text-slate-400">({answeredCount} answered)</span>
+              <span className="text-slate-400">({answeredCount} done)</span>
             </span>
+            {wrongCount > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuizFilterMode((curr) => (curr === 'missed' ? 'all' : 'missed'))
+                  }
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-semibold whitespace-nowrap no-print ${
+                    effectiveFilter === 'missed'
+                      ? 'bg-rose-600 border-rose-600 text-white'
+                      : 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300'
+                  }`}
+                >
+                  <span>
+                    {effectiveFilter === 'missed'
+                      ? 'Show All'
+                      : `Missed Only (${wrongCount})`}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleRetryWrong(questions)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300 font-semibold whitespace-nowrap no-print"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>Retry Wrong ({wrongCount})</span>
+                </button>
+              </>
+            )}
             {answeredCount > 0 && (
               <button
                 type="button"
@@ -369,7 +472,8 @@ export function ExamHubsView({
           </p>
         ) : (
           <div className="space-y-5">
-            {questions.map((q, qIdx) => {
+            {visibleQuestions.map((q) => {
+              const qIdx = questions.indexOf(q);
               const picked = answers[q.id];
               const answered = picked !== undefined;
               const isCorrect = picked === q.correctIndex;
@@ -395,7 +499,7 @@ export function ExamHubsView({
                           key={optIdx}
                           type="button"
                           onClick={() =>
-                            setAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
+                            persistAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
                           }
                           className={`px-3.5 py-2.5 text-left text-[13px] rounded-xl border transition-colors ${
                             correctChoice
@@ -546,6 +650,14 @@ export function ExamHubsView({
                 {parsed?.lessons.map((lesson) => {
                   const lessonActive =
                     isCurrentUnit && selectedLessonId === lesson.id;
+                  const lDone = lesson.questions.filter(
+                    (q) => answers[q.id] !== undefined
+                  ).length;
+                  const lCorrect = lesson.questions.filter(
+                    (q) => answers[q.id] === q.correctIndex
+                  ).length;
+                  const lPct =
+                    lDone > 0 ? Math.round((lCorrect / lDone) * 100) : null;
                   return (
                     <button
                       key={lesson.id}
@@ -562,13 +674,27 @@ export function ExamHubsView({
                           {lesson.label}
                         </span>
                         <span
-                          className={`text-[10.5px] font-mono tabular-nums shrink-0 ${
-                            lessonActive
-                              ? 'text-blue-200'
-                              : 'text-slate-400 dark:text-slate-500'
+                          className={`text-[10px] font-mono font-semibold tabular-nums shrink-0 px-1.5 py-0.5 rounded ${
+                            lPct === null
+                              ? lessonActive
+                                ? 'text-blue-200'
+                                : 'text-slate-400 dark:text-slate-500'
+                              : lPct >= 80
+                                ? lessonActive
+                                  ? 'bg-emerald-500/30 text-emerald-100'
+                                  : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
+                                : lPct >= 60
+                                  ? lessonActive
+                                    ? 'bg-amber-500/30 text-amber-100'
+                                    : 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
+                                  : lessonActive
+                                    ? 'bg-rose-500/30 text-rose-100'
+                                    : 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'
                           }`}
                         >
-                          {lesson.questions.length} Qs
+                          {lPct !== null
+                            ? `${lCorrect}/${lesson.questions.length}`
+                            : `${lesson.questions.length} Qs`}
                         </span>
                       </div>
                       <div
@@ -1054,6 +1180,14 @@ export function ExamHubsView({
                                       : cardAccent === 'amber'
                                         ? 'border-l-amber-500 dark:border-l-amber-400'
                                         : 'border-l-blue-600 dark:border-l-blue-400';
+                              const lDone = lesson.questions.filter(
+                                (q) => answers[q.id] !== undefined
+                              ).length;
+                              const lCorrect = lesson.questions.filter(
+                                (q) => answers[q.id] === q.correctIndex
+                              ).length;
+                              const lPct =
+                                lDone > 0 ? Math.round((lCorrect / lDone) * 100) : null;
                               return (
                                 <button
                                   key={lesson.id}
@@ -1064,9 +1198,23 @@ export function ExamHubsView({
                                   <div className="space-y-1.5">
                                     <div className="flex items-center justify-between gap-2">
                                       <NoteBadge accent={cardAccent}>{lesson.label}</NoteBadge>
-                                      <span className="font-mono text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
-                                        {lesson.questions.length} Qs
-                                      </span>
+                                      {lPct !== null ? (
+                                        <NoteBadge
+                                          accent={
+                                            lPct >= 80
+                                              ? 'emerald'
+                                              : lPct >= 60
+                                                ? 'amber'
+                                                : 'rose'
+                                          }
+                                        >
+                                          {lCorrect}/{lesson.questions.length} ({lPct}%)
+                                        </NoteBadge>
+                                      ) : (
+                                        <span className="font-mono text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                                          {lesson.questions.length} Qs
+                                        </span>
+                                      )}
                                     </div>
                                     <div className="font-display text-sm font-bold text-slate-900 dark:text-white leading-snug group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                                       {lesson.subtitle}

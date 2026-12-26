@@ -199,6 +199,31 @@ async function startServer(): Promise<void> {
     res.json({ status: 'ok', service: 'e-sphere' });
   });
 
+  // --- SEO: Dynamic robots.txt & sitemap.xml ---
+  app.get('/robots.txt', (req, res) => {
+    const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+    res.type('text/plain').send(
+      `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${baseUrl}/sitemap.xml\n`
+    );
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+    const escapeXml = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const urls = [
+      `${baseUrl}/`,
+      `${baseUrl}/?view=exams`,
+      `${baseUrl}/?view=sandboxes`,
+      `${baseUrl}/?view=plans`,
+      `${baseUrl}/?view=bookmarks`,
+    ];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map((u) => `  <url><loc>${escapeXml(u)}</loc><changefreq>weekly</changefreq></url>`)
+      .join('\n')}\n</urlset>`;
+    res.type('application/xml').send(xml);
+  });
+
   // --- Open Community PYQ Upload & Download APIs (students & educators) ---
   app.post('/api/pyqs', express.json({ limit: '15mb' }), (req, res) => {
     const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
